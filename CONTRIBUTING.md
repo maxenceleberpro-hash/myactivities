@@ -20,7 +20,7 @@ No Apple account is needed. **A Debug build never stops anything**: it writes wh
 
 - **Recognise one more tool.** Runtimes, launchers and compilers are short lists at the top of `Classifier` in `Items.swift`. Add a name and a test.
 - **Explain one more macOS process.** Add it to `SystemTask` in the same file.
-- **Translate the app.** Texts are in French, in the code. Moving them to a string catalog is open for discussion in the issues.
+- **Improve the English, or add a language.** The app's texts are in `App/Localizable.xcstrings`, those of the diagnosis in `Localization/EnglishText.swift`. The French text is the key.
 - **Improve an MCP tool or a command.** See `Sources/MyactivitiesTools`.
 
 For anything larger, open an issue first so nobody works for nothing.

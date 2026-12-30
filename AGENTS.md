@@ -19,7 +19,7 @@ Myactivities is a macOS 27 menu bar app in Swift 6 and SwiftUI, with a command l
 - A short observation must stay `undetermined`. Never report `normal` without a minute of measurements.
 - The command line must not write to `~/Library/Application Support/Myactivities`: the running app owns it.
 - JSON keys and codes are in English and stable. Removing one means raising `schemaVersion`.
-- App texts are in French, sober, without exclamation marks. Command line texts are in English.
+- App texts are written in French and translated into English, both sober, without exclamation marks. A new text needs both: `App/Localizable.xcstrings` for the app, `Localization/EnglishText.swift` for the core. Command line texts are in English.
 
 ## Never commit
 

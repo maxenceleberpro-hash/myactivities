@@ -8,7 +8,7 @@
 
 Une app native de la barre des menus pour celles et ceux qui développent, avec une ligne de commande et un serveur MCP pour les assistants IA.
 
-[Installer](#installer) · [Avec une IA](#avec-une-ia) · [Contribuer](CONTRIBUTING.md) · [English](README.md)
+[Télécharger](https://github.com/maxenceleberpro-hash/myactivities/releases/latest) · [Installer](#installer) · [Avec une IA](#avec-une-ia) · [Contribuer](CONTRIBUTING.md) · [English](README.md)
 
 <img src="docs/images/app.gif" width="420" alt="Le menu dans trois états : fonctionnement normal, processeur très sollicité, mémoire sous pression">
 
@@ -30,7 +30,7 @@ Myactivities les regroupe sous ce qui a vraiment été lancé, indique la ressou
 ## Avec une IA
 
 ```bash
-claude mcp add --scope user myactivities -- ~/.local/bin/myactivities mcp
+claude mcp add --scope user myactivities -- /Applications/Myactivities.app/Contents/Helpers/myactivities mcp
 ```
 
 Demander ensuite « pourquoi mon Mac est lent ? ». Sans MCP, n'importe quel outil en ligne de commande convient :
@@ -43,7 +43,24 @@ La ligne de commande et le serveur MCP sont en **lecture seule** : l'assistant c
 
 ## Installer
 
-Il faut **macOS 27** et **Xcode 27**. Il n'y a pas encore de version signée à télécharger : l'app se compile depuis les sources.
+Il faut **macOS 27**.
+
+**[Télécharger Myactivities](https://github.com/maxenceleberpro-hash/myactivities/releases/latest)**, ouvrir l'image disque et glisser l'app dans Applications. L'app est signée et validée par Apple, et contient la commande `myactivities`. Ni Xcode ni compte ne sont nécessaires.
+
+L'app n'annonce pas les nouvelles versions : elles paraissent sur la [page des versions](https://github.com/maxenceleberpro-hash/myactivities/releases/latest).
+
+Pour taper `myactivities` dans un terminal, créer un lien une seule fois :
+
+```bash
+mkdir -p ~/.local/bin && ln -sf /Applications/Myactivities.app/Contents/Helpers/myactivities ~/.local/bin/myactivities
+```
+
+Si le terminal ne la trouve pas, ajouter `~/.local/bin` au `PATH`.
+
+<details>
+<summary><b>Compiler depuis les sources</b></summary>
+
+Il faut Xcode 27, sans compte Apple.
 
 ```bash
 git clone https://github.com/maxenceleberpro-hash/myactivities.git && cd myactivities
@@ -57,11 +74,13 @@ brew install xcodegen
 scripts/installer-app.sh
 ```
 
+Pour installer seulement la commande, dans `~/.local/bin` :
+
 ```bash
 scripts/installer-cli.sh
 ```
 
-Le premier script installe l'app dans Applications, le second la commande `myactivities` dans `~/.local/bin`.
+</details>
 
 ## Confidentialité
 

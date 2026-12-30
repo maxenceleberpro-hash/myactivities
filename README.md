@@ -14,7 +14,7 @@ A native menu bar app for people who build software, with a command line and an 
 ![Swift 6](https://img.shields.io/badge/Swift-6-F05138)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-[Install](#install) · [Use it with your AI](#use-it-with-your-ai) · [Contribute](CONTRIBUTING.md) · [Français](README.fr.md)
+[Download](https://github.com/maxenceleberpro-hash/myactivities/releases/latest) · [Install](#install) · [Use it with your AI](#use-it-with-your-ai) · [Contribute](CONTRIBUTING.md) · [Français](README.fr.md)
 
 <img src="docs/images/app.gif" width="420" alt="The Myactivities menu in three states: running normally, processor under heavy load, memory under pressure">
 
@@ -62,15 +62,15 @@ The same diagnosis is available as a command line and an [MCP](https://modelcont
 **Claude Code**
 
 ```bash
-claude mcp add --scope user myactivities -- ~/.local/bin/myactivities mcp
+claude mcp add --scope user myactivities -- /Applications/Myactivities.app/Contents/Helpers/myactivities mcp
 ```
 
-**Any other MCP client** (use the full path, clients rarely expand `~`):
+**Any other MCP client:**
 
 ```json
 {
   "mcpServers": {
-    "myactivities": { "command": "/Users/you/.local/bin/myactivities", "args": ["mcp"] }
+    "myactivities": { "command": "/Applications/Myactivities.app/Contents/Helpers/myactivities", "args": ["mcp"] }
   }
 }
 ```
@@ -85,13 +85,28 @@ The command line and the MCP server are **read-only**. An assistant can tell you
 
 ## Install
 
-You need **macOS 27** and **Xcode 27**. There is no signed download yet: the app is built from source, which takes a few minutes.
+You need **macOS 27**.
+
+**[Download Myactivities](https://github.com/maxenceleberpro-hash/myactivities/releases/latest)**, open the disk image and drag the app to Applications. It is signed and notarized by Apple, and the `myactivities` command is inside. No Xcode, no account.
+
+New versions are not announced in the app: watch the [releases](https://github.com/maxenceleberpro-hash/myactivities/releases/latest) to hear about them.
+
+To type `myactivities` in a terminal, link the command once:
+
+```bash
+mkdir -p ~/.local/bin && ln -sf /Applications/Myactivities.app/Contents/Helpers/myactivities ~/.local/bin/myactivities
+```
+
+If your terminal doesn't find it, add `~/.local/bin` to your `PATH`. Try it with made-up data first: `myactivities status --demo`.
+
+<details>
+<summary><b>Build it from source</b></summary>
+
+You need Xcode 27. No Apple account needed: the app is signed for this Mac only.
 
 ```bash
 git clone https://github.com/maxenceleberpro-hash/myactivities.git && cd myactivities
 ```
-
-**The menu bar app**
 
 ```bash
 brew install xcodegen
@@ -101,15 +116,13 @@ brew install xcodegen
 scripts/installer-app.sh
 ```
 
-It builds the app, signs it for this Mac only and puts it in Applications. No Apple account needed.
-
-**The command line**
+To install only the command line, in `~/.local/bin`:
 
 ```bash
 scripts/installer-cli.sh
 ```
 
-It goes to `~/.local/bin`. Try it with made-up data first: `myactivities status --demo`.
+</details>
 
 ## Privacy
 
@@ -121,7 +134,7 @@ It goes to `~/.local/bin`. Try it with made-up data first: `myactivities status 
 
 ## Good to know
 
-- The app's interface is in **French only** for now. The command line is in English. [Translating the app](https://github.com/maxenceleberpro-hash/myactivities/issues) is the most useful contribution you can make today.
+- The app speaks **English and French** and follows the language of macOS. The command line is in English. The screenshots here show the French version.
 - "Idle" is an observation, not a verdict. A container with no connection may still be working. The app says what it bases itself on and never stops anything by itself.
 - Grouping processes by app and reading GPU load rely on undocumented macOS functions. If Apple removes them, the app falls back or hides the line.
 - It can't be on the Mac App Store: inside Apple's sandbox, it wouldn't see any process.

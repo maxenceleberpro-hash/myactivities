@@ -76,7 +76,7 @@ The server speaks protocol `2026-07-28` and, through `initialize`, `2025-11-25` 
 Claude Code:
 
 ```bash
-claude mcp add --scope user myactivities -- ~/.local/bin/myactivities mcp
+claude mcp add --scope user myactivities -- /Applications/Myactivities.app/Contents/Helpers/myactivities mcp
 ```
 
 To try it without showing your own data, add `--demo` after `mcp`.
