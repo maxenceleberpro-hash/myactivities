@@ -2,7 +2,7 @@ import Foundation
 
 /// Langue des textes du diagnostic, en français ou en anglais.
 ///
-/// Suit la langue de macOS : une langue qui n'existe pas tombe sur le français, langue de développement.
+/// Suit la langue de macOS : français si macOS le choisit, anglais pour toute autre langue.
 /// La ligne de commande et le JSON ne passent pas par ici : ils restent en anglais.
 public enum Localization {
     /// Langue imposée à une tâche, pour les essais. nil : celle de macOS.
@@ -10,8 +10,17 @@ public enum Localization {
 
     public static var locale: Locale {
         if let override { return override }
-        let code = Bundle.preferredLocalizations(from: ["fr", "en"]).first ?? "fr"
-        return Locale(identifier: code)
+        return Locale(identifier: code(for: Locale.preferredLanguages))
+    }
+
+    /// Règle de choix, identique à celle de macOS pour l'app : la première langue de la liste de l'utilisateur
+    /// que l'app connaît (français ou anglais), sinon l'anglais. « fr-CA » donne « fr ».
+    public static func code(for preferred: [String]) -> String {
+        for language in preferred {
+            let code = Locale(identifier: language).language.languageCode?.identifier
+            if code == "fr" || code == "en" { return code ?? "en" }
+        }
+        return "en"
     }
 
     /// Le français a ses conventions : virgule décimale, « Go », espace avant le pourcentage.

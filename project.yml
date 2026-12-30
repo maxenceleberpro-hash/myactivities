@@ -5,7 +5,7 @@ options:
   deploymentTarget:
     macOS: "27.0"
   createIntermediateGroups: true
-  developmentLanguage: fr
+  developmentLanguage: en
 
 packages:
   MyactivitiesCore: { path: Packages/MyactivitiesCore }

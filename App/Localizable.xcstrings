@@ -9,6 +9,12 @@
             "state": "translated",
             "value": "%@\n%@, %@ of the folder"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\n%@, %@ du dossier"
+          }
         }
       }
     },
@@ -19,6 +25,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ measured, partial results"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ de mesure, résultats partiels"
           }
         }
       }
@@ -31,6 +43,12 @@
             "state": "translated",
             "value": "%@ measured, sleep excluded"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ de mesure, veille exclue"
+          }
         }
       }
     },
@@ -41,6 +59,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ available"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ disponibles"
           }
         }
       }
@@ -53,6 +77,12 @@
             "state": "translated",
             "value": "%@ available out of %@"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ disponibles sur %@"
+          }
         }
       }
     },
@@ -63,6 +93,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ files, %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ fichiers, %@"
           }
         }
       }
@@ -75,6 +111,12 @@
             "state": "translated",
             "value": "Quitting %@ isn’t possible from here."
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ne peut pas être quittée d’ici."
+          }
         }
       }
     },
@@ -85,6 +127,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ is not responding"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ne répond pas"
           }
         }
       }
@@ -97,6 +145,12 @@
             "state": "translated",
             "value": "%@ did not stop."
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ne s’est pas arrêté."
+          }
         }
       }
     },
@@ -107,6 +161,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ did not accept the request."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ n’a pas accepté la demande."
           }
         }
       }
@@ -119,6 +179,12 @@
             "state": "translated",
             "value": "%@ used"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ occupés"
+          }
         }
       }
     },
@@ -129,6 +195,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ used by idle items"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ occupés par des éléments sans activité"
           }
         }
       }
@@ -141,6 +213,12 @@
             "state": "translated",
             "value": "%@ at %@"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ à %@"
+          }
         }
       }
     },
@@ -148,6 +226,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@ %@"
+          }
+        },
+        "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "%@, %@ %@"
@@ -163,6 +247,12 @@
             "state": "translated",
             "value": "%lld of %lld"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sur %lld"
+          }
         }
       }
     },
@@ -170,6 +260,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", %@."
+          }
+        },
+        "fr": {
           "stringUnit": {
             "state": "translated",
             "value": ", %@."
@@ -185,6 +281,12 @@
             "state": "translated",
             "value": "1 h 20 min"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 h 20"
+          }
         }
       }
     },
@@ -195,6 +297,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 iOS simulator"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 simulateur iOS"
           }
         }
       }
@@ -207,6 +315,12 @@
             "state": "translated",
             "value": "1.9 GB"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1,9 Go"
+          }
         }
       }
     },
@@ -217,6 +331,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "10 Xcode archives and all temporary files will be deleted. Open apps will be quit."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 archives Xcode et tous les fichiers temporaires seront supprimés. Les apps ouvertes seront fermées."
           }
         }
       }
@@ -229,6 +349,12 @@
             "state": "translated",
             "value": "2 h 12 min"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 h 12"
+          }
         }
       }
     },
@@ -239,6 +365,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "206 MB"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "206 Mo"
           }
         }
       }
@@ -251,6 +383,12 @@
             "state": "translated",
             "value": "4 containers will be stopped, including atlas-db, in use."
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4 conteneurs seront arrêtés, dont atlas-db, en cours d’utilisation."
+          }
         }
       }
     },
@@ -262,6 +400,12 @@
             "state": "translated",
             "value": "4 instances · no parent app"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4 instances · sans programme d’origine"
+          }
         }
       }
     },
@@ -269,6 +413,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "42 s"
+          }
+        },
+        "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "42 s"
@@ -284,6 +434,12 @@
             "state": "translated",
             "value": "54 min"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "54 min"
+          }
         }
       }
     },
@@ -291,6 +447,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "58 min"
+          }
+        },
+        "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "58 min"
@@ -306,6 +468,12 @@
             "state": "translated",
             "value": "61 MB"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "61 Mo"
+          }
         }
       }
     },
@@ -317,6 +485,12 @@
             "state": "translated",
             "value": "7 days"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 jours"
+          }
         }
       }
     },
@@ -324,6 +498,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8 min"
+          }
+        },
+        "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "8 min"
@@ -339,6 +519,12 @@
             "state": "translated",
             "value": "840 MB"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "840 Mo"
+          }
         }
       }
     },
@@ -350,6 +536,12 @@
             "state": "translated",
             "value": "92 MB"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "92 Mo"
+          }
         }
       }
     },
@@ -357,6 +549,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active"
+          }
+        },
+        "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Active"
@@ -372,6 +570,12 @@
             "state": "translated",
             "value": "Refresh “%@”"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualiser « %@ »"
+          }
         }
       }
     },
@@ -382,6 +586,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Display"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affichage"
           }
         }
       }
@@ -394,6 +604,12 @@
             "state": "translated",
             "value": "Show"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher"
+          }
         }
       }
     },
@@ -404,6 +620,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Show in Finder"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher dans le Finder"
           }
         }
       }
@@ -416,6 +638,12 @@
             "state": "translated",
             "value": "Show percentage in the menu bar"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher le pourcentage dans la barre des menus"
+          }
         }
       }
     },
@@ -425,7 +653,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Processes"
+            "value": "Show processes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher les processus"
           }
         }
       }
@@ -438,6 +672,12 @@
             "state": "translated",
             "value": "Analyzing “%@”"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyse de « %@ »"
+          }
         }
       }
     },
@@ -449,6 +689,12 @@
             "state": "translated",
             "value": "Analyzing apps…"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyse des apps en cours…"
+          }
         }
       }
     },
@@ -458,7 +704,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Analysis Impossible"
+            "value": "Analysis impossible"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyse impossible"
           }
         }
       }
@@ -471,6 +723,12 @@
             "state": "translated",
             "value": "Analyze"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyser"
+          }
         }
       }
     },
@@ -480,7 +738,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Analyze Home Folder"
+            "value": "Analyze home folder"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyser le dossier personnel"
           }
         }
       }
@@ -491,7 +755,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Analyze Storage"
+            "value": "Analyze storage"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyser le stockage"
           }
         }
       }
@@ -504,6 +774,12 @@
             "state": "translated",
             "value": "Analyze again, or another location"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyser à nouveau, ou un autre emplacement"
+          }
         }
       }
     },
@@ -514,6 +790,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler"
           }
         }
       }
@@ -526,6 +808,12 @@
             "state": "translated",
             "value": "App"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Application"
+          }
         }
       }
     },
@@ -535,7 +823,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Archives and Disk Images"
+            "value": "Archives and disk images"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archives et disques"
           }
         }
       }
@@ -548,6 +842,12 @@
             "state": "translated",
             "value": "Stop"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter"
+          }
         }
       }
     },
@@ -559,6 +859,12 @@
             "state": "translated",
             "value": "Stop “%@”?"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter « %@ » ?"
+          }
         }
       }
     },
@@ -568,7 +874,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "In foreground 3 h 05 min"
+            "value": "In the foreground 3 h 05 min"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au premier plan 3 h 05"
           }
         }
       }
@@ -581,6 +893,12 @@
             "state": "translated",
             "value": "Working 1 h 10 · mostly Blender"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au travail 1 h 10 · surtout Blender"
+          }
         }
       }
     },
@@ -590,7 +908,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No Files"
+            "value": "No files"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun fichier"
           }
         }
       }
@@ -603,6 +927,12 @@
             "state": "translated",
             "value": "No file matches these criteria."
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun fichier ne correspond à ces critères."
+          }
         }
       }
     },
@@ -613,6 +943,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No ignored item"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun élément ignoré"
           }
         }
       }
@@ -625,6 +961,12 @@
             "state": "translated",
             "value": "No action needed"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune action nécessaire"
+          }
         }
       }
     },
@@ -635,6 +977,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No app is particularly taxing the processor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune app ne sollicite particulièrement le processeur."
           }
         }
       }
@@ -647,6 +995,12 @@
             "state": "translated",
             "value": "No notable usage yet"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune consommation notable pour l’instant"
+          }
         }
       }
     },
@@ -658,6 +1012,12 @@
             "state": "translated",
             "value": "No update available"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune mise à jour disponible"
+          }
         }
       }
     },
@@ -665,6 +1025,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio"
+          }
+        },
+        "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Audio"
@@ -680,6 +1046,12 @@
             "state": "translated",
             "value": "Today"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aujourd’hui"
+          }
         }
       }
     },
@@ -691,6 +1063,12 @@
             "state": "translated",
             "value": "Allow in System Settings…"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriser dans Réglages Système…"
+          }
         }
       }
     },
@@ -700,7 +1078,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Other Location"
+            "value": "Other location"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autre emplacement"
           }
         }
       }
@@ -713,6 +1097,12 @@
             "state": "translated",
             "value": "Other"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autres"
+          }
         }
       }
     },
@@ -723,6 +1113,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Other processes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autres processus"
           }
         }
       }
@@ -735,6 +1131,12 @@
             "state": "translated",
             "value": "Welcome"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bienvenue"
+          }
         }
       }
     },
@@ -745,6 +1147,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "What used the most over time"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce qui a consommé le plus dans la durée"
           }
         }
       }
@@ -757,6 +1165,12 @@
             "state": "translated",
             "value": "What takes up disk space"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce qui occupe le disque"
+          }
         }
       }
     },
@@ -768,6 +1182,12 @@
             "state": "translated",
             "value": "What takes up your Mac"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce qui occupe votre Mac"
+          }
         }
       }
     },
@@ -777,7 +1197,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This Hour"
+            "value": "This hour"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette heure"
           }
         }
       }
@@ -788,7 +1214,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose Another Location"
+            "value": "Choose another location"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir un autre emplacement"
           }
         }
       }
@@ -799,7 +1231,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose a Folder…"
+            "value": "Choose a folder…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir un dossier…"
           }
         }
       }
@@ -808,6 +1246,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude"
+          }
+        },
+        "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Claude"
@@ -823,6 +1267,12 @@
             "state": "translated",
             "value": "Claude Code · Studio"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Code · Studio"
+          }
         }
       }
     },
@@ -833,6 +1283,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commencer"
           }
         }
       }
@@ -845,6 +1301,12 @@
             "state": "translated",
             "value": "Continue"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer"
+          }
         }
       }
     },
@@ -854,7 +1316,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy Path"
+            "value": "Copy path"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier le chemin"
           }
         }
       }
@@ -867,6 +1335,12 @@
             "state": "translated",
             "value": "Critical"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Critique"
+          }
         }
       }
     },
@@ -874,6 +1348,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cumulus"
+          }
+        },
+        "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Cumulus"
@@ -889,6 +1369,12 @@
             "state": "translated",
             "value": "Confirm before stopping"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demander confirmation avant d’arrêter"
+          }
         }
       }
     },
@@ -899,6 +1385,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Last start: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernier démarrage %@"
           }
         }
       }
@@ -911,6 +1403,12 @@
             "state": "translated",
             "value": "Available"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disponibles"
+          }
         }
       }
     },
@@ -922,6 +1420,12 @@
             "state": "translated",
             "value": "Docker did not stop all the containers of %@."
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker n’a pas arrêté tous les conteneurs de %@."
+          }
         }
       }
     },
@@ -929,6 +1433,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Documents"
+          }
+        },
+        "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Documents"
@@ -942,7 +1452,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Xcode Data"
+            "value": "Xcode data"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Données Xcode"
           }
         }
       }
@@ -953,7 +1469,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "Home folder"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossier personnel"
           }
         }
       }
@@ -964,7 +1486,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Previous Folder"
+            "value": "Previous folder"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossier précédent"
           }
         }
       }
@@ -977,6 +1505,12 @@
             "state": "translated",
             "value": "Empty folder"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossier vide"
+          }
         }
       }
     },
@@ -988,6 +1522,12 @@
             "state": "translated",
             "value": "Largest folders"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossiers les plus volumineux"
+          }
         }
       }
     },
@@ -997,7 +1537,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unmeasured Folders"
+            "value": "Unmeasured folders"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossiers non mesurés"
           }
         }
       }
@@ -1010,6 +1556,12 @@
             "state": "translated",
             "value": "Details…"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Détails…"
+          }
         }
       }
     },
@@ -1020,6 +1572,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "It is in the temporary folder, and no other copy was found."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elle se trouve dans le dossier temporaire et aucune autre copie n’a été trouvée."
           }
         }
       }
@@ -1032,6 +1590,12 @@
             "state": "translated",
             "value": "They are in the temporary folder, and no other copy was found."
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elles se trouvent dans le dossier temporaire et aucune autre copie n’a été trouvée."
+          }
         }
       }
     },
@@ -1041,7 +1605,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "In Background"
+            "value": "In background"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En arrière-plan"
           }
         }
       }
@@ -1054,6 +1624,12 @@
             "state": "translated",
             "value": "In blue, the analyzed location: %@\nIn gray, the rest of the used space: %@"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En bleu, l’emplacement analysé : %@\nEn gris, le reste de l’espace occupé : %@"
+          }
         }
       }
     },
@@ -1064,6 +1640,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Running"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En cours"
           }
         }
       }
@@ -1076,6 +1658,12 @@
             "state": "translated",
             "value": "In use"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En cours d’utilisation"
+          }
         }
       }
     },
@@ -1086,6 +1674,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Top: "
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En tête : "
           }
         }
       }
@@ -1098,6 +1692,12 @@
             "state": "translated",
             "value": "Save the period shown as a CSV table"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer la période affichée dans un tableau CSV"
+          }
         }
       }
     },
@@ -1108,6 +1708,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Limited space"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espace limité"
           }
         }
       }
@@ -1120,6 +1726,12 @@
             "state": "translated",
             "value": "Explorer"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explorateur"
+          }
         }
       }
     },
@@ -1129,7 +1741,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Export Journal"
+            "value": "Export journal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporter le journal"
           }
         }
       }
@@ -1142,6 +1760,12 @@
             "state": "translated",
             "value": "Export…"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporter…"
+          }
         }
       }
     },
@@ -1152,6 +1776,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Low pressure"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faible pression"
           }
         }
       }
@@ -1164,6 +1794,12 @@
             "state": "translated",
             "value": "Close"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fermer"
+          }
         }
       }
     },
@@ -1174,6 +1810,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "File"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichier"
           }
         }
       }
@@ -1186,6 +1828,12 @@
             "state": "translated",
             "value": "Temporary files"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers temporaires"
+          }
         }
       }
     },
@@ -1196,6 +1844,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Running normally"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonctionnement normal"
           }
         }
       }
@@ -1208,6 +1862,12 @@
             "state": "translated",
             "value": "Forcing quit loses unsaved changes."
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forcer la fermeture fait perdre les modifications non enregistrées."
+          }
         }
       }
     },
@@ -1217,7 +1877,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Force Quit"
+            "value": "Force quit"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forcer à quitter"
           }
         }
       }
@@ -1230,6 +1896,12 @@
             "state": "translated",
             "value": "High pressure"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forte pression"
+          }
         }
       }
     },
@@ -1241,6 +1913,12 @@
             "state": "translated",
             "value": "Google Chrome (no window)"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Chrome (invisible)"
+          }
         }
       }
     },
@@ -1250,7 +1928,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Large Files"
+            "value": "Large files"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gros fichiers"
           }
         }
       }
@@ -1261,7 +1945,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ignore This Item"
+            "value": "Ignore this item"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorer cet élément"
           }
         }
       }
@@ -1274,6 +1964,12 @@
             "state": "translated",
             "value": "They are no longer offered for stopping. To add one, right-click the item in the menu."
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ils ne sont plus proposés à l’arrêt. Pour en ajouter un : clic droit sur l’élément dans le menu."
+          }
         }
       }
     },
@@ -1281,6 +1977,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Images"
+          }
+        },
+        "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Images"
@@ -1296,6 +1998,12 @@
             "state": "translated",
             "value": "Idle for 3 h"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inactif depuis 3 h"
+          }
         }
       }
     },
@@ -1306,6 +2014,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inactive for 1 h"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inactive depuis 1 h"
           }
         }
       }
@@ -1318,6 +2032,12 @@
             "state": "translated",
             "value": "Inactive for 25 min"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inactive depuis 25 min"
+          }
         }
       }
     },
@@ -1328,6 +2048,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inactive for 40 min"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inactive depuis 40 min"
           }
         }
       }
@@ -1340,6 +2066,12 @@
             "state": "translated",
             "value": "Likely indexing"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indexation probable"
+          }
         }
       }
     },
@@ -1350,6 +2082,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Installing…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installation en cours…"
           }
         }
       }
@@ -1362,6 +2100,12 @@
             "state": "translated",
             "value": "Install"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installer"
+          }
         }
       }
     },
@@ -1371,7 +2115,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Install and Relaunch"
+            "value": "Install and relaunch"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installer et relancer"
           }
         }
       }
@@ -1380,6 +2130,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journal"
+          }
+        },
+        "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Journal"
@@ -1395,6 +2151,12 @@
             "state": "translated",
             "value": "Journal…"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journal…"
+          }
         }
       }
     },
@@ -1405,6 +2167,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Up to 31 GB to free · macOS 27.3.1"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jusqu’à 31 Go à libérer · macOS 27.3.1"
           }
         }
       }
@@ -1417,6 +2185,12 @@
             "state": "translated",
             "value": "The detailed reading will appear in the menu."
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La mesure détaillée s’affichera dans le menu."
+          }
         }
       }
     },
@@ -1427,6 +2201,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Measurement has just started"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La mesure vient de commencer"
           }
         }
       }
@@ -1439,6 +2219,12 @@
             "state": "translated",
             "value": "The resource slowing down the Mac is highlighted. Click a gauge to see what is using it."
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La ressource qui ralentit le Mac est mise en avant. Cliquez sur une mesure pour voir ce qui l’occupe."
+          }
         }
       }
     },
@@ -1449,6 +2235,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The session"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La session"
           }
         }
       }
@@ -1461,6 +2253,12 @@
             "state": "translated",
             "value": "The journal could not be saved at this location."
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le journal n’a pas pu être enregistré à cet emplacement."
+          }
         }
       }
     },
@@ -1471,6 +2269,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reading in progress"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture en cours"
           }
         }
       }
@@ -1483,6 +2287,12 @@
             "state": "translated",
             "value": "Their size is missing from the totals. To measure them, allow full disk access, then relaunch Myactivities."
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leur taille manque dans les totaux. Pour les mesurer, autorisez l’accès complet au disque, puis relancez Myactivities."
+          }
         }
       }
     },
@@ -1493,6 +2303,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Freed at restart"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Libérés au redémarrage"
           }
         }
       }
@@ -1505,6 +2321,12 @@
             "state": "translated",
             "value": "The action did not succeed"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’action n’a pas abouti"
+          }
         }
       }
     },
@@ -1515,6 +2337,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The needle rises when the Mac is under heavy load. One click opens the menu."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’aiguille monte quand le Mac est très sollicité. Un clic ouvre le menu."
           }
         }
       }
@@ -1527,6 +2355,12 @@
             "state": "translated",
             "value": "The analysis measures the space each folder uses, without changing anything. It usually takes one to two minutes."
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’analyse mesure la place occupée par chaque dossier, sans rien modifier. Elle dure en général une à deux minutes."
+          }
         }
       }
     },
@@ -1536,7 +2370,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hide Processes"
+            "value": "Hide processes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquer les processus"
           }
         }
       }
@@ -1549,6 +2389,12 @@
             "state": "translated",
             "value": "Measured"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesuré"
+          }
         }
       }
     },
@@ -1558,7 +2404,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Update Available"
+            "value": "Update available"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mise à jour disponible"
           }
         }
       }
@@ -1571,6 +2423,12 @@
             "state": "translated",
             "value": "Update pending"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mise à jour en attente"
+          }
         }
       }
     },
@@ -1581,6 +2439,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Modified"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifié"
           }
         }
       }
@@ -1593,6 +2457,12 @@
             "state": "translated",
             "value": "Less than 1 MB each"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moins de 1 Mo chacun"
+          }
         }
       }
     },
@@ -1604,6 +2474,12 @@
             "state": "translated",
             "value": "Activity Monitor…"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moniteur d’activité…"
+          }
         }
       }
     },
@@ -1611,6 +2487,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Myactivities %@"
+          }
+        },
+        "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Myactivities %@"
@@ -1626,6 +2508,12 @@
             "state": "translated",
             "value": "Myactivities - %@ - %@.csv"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Myactivities - %@ - %@.csv"
+          }
         }
       }
     },
@@ -1637,6 +2525,12 @@
             "state": "translated",
             "value": "Myactivities is here"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Myactivities est ici"
+          }
         }
       }
     },
@@ -1644,6 +2538,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Myactivities, %@"
+          }
+        },
+        "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Myactivities, %@"
@@ -1659,6 +2559,12 @@
             "state": "translated",
             "value": "Memory"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mémoire"
+          }
         }
       }
     },
@@ -1668,7 +2574,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Average Memory"
+            "value": "Average memory"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mémoire moyenne"
           }
         }
       }
@@ -1679,7 +2591,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Memory Under Pressure"
+            "value": "Memory under pressure"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mémoire sous pression"
           }
         }
       }
@@ -1692,6 +2610,12 @@
             "state": "translated",
             "value": "Name"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom"
+          }
         }
       }
     },
@@ -1703,6 +2627,12 @@
             "state": "translated",
             "value": "Unattributed"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non attribué"
+          }
         }
       }
     },
@@ -1710,6 +2640,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal"
+          }
+        },
+        "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Normal"
@@ -1725,6 +2661,12 @@
             "state": "translated",
             "value": "Normal"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normale"
+          }
         }
       }
     },
@@ -1734,7 +2676,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "New Analysis"
+            "value": "New analysis"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouvelle analyse"
           }
         }
       }
@@ -1747,6 +2695,12 @@
             "state": "translated",
             "value": "Kernel, small processes and short tasks"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noyau, petits processus et tâches brèves"
+          }
         }
       }
     },
@@ -1758,6 +2712,12 @@
             "state": "translated",
             "value": "Hasn’t quit yet"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "N’a pas encore quitté"
+          }
         }
       }
     },
@@ -1767,7 +2727,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disk Usage"
+            "value": "Disk usage"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Occupation du disque"
           }
         }
       }
@@ -1778,7 +2744,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Login Items and Extensions…"
+            "value": "Login items and extensions…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouverture et extensions…"
           }
         }
       }
@@ -1789,7 +2761,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open at Login"
+            "value": "Open at login"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir à l’ouverture de session"
           }
         }
       }
@@ -1802,6 +2780,12 @@
             "state": "translated",
             "value": "Skip"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passer"
+          }
         }
       }
     },
@@ -1811,7 +2795,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skip Tour"
+            "value": "Skip tour"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passer la visite"
           }
         }
       }
@@ -1822,7 +2812,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Small Items"
+            "value": "Small items"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Petits éléments"
           }
         }
       }
@@ -1835,6 +2831,12 @@
             "state": "translated",
             "value": "More than %@"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus de %@"
+          }
         }
       }
     },
@@ -1845,6 +2847,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Later"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus tard"
           }
         }
       }
@@ -1857,6 +2865,12 @@
             "state": "translated",
             "value": "To keep Myactivities, drag it into the Applications folder."
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour conserver Myactivities, glissez-la dans le dossier Applications."
+          }
         }
       }
     },
@@ -1867,6 +2881,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nearly full"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Presque plein"
           }
         }
       }
@@ -1879,6 +2899,12 @@
             "state": "translated",
             "value": "Mainly Claude Code and file sync"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Principalement Claude Code et la synchronisation"
+          }
         }
       }
     },
@@ -1890,6 +2916,12 @@
             "state": "translated",
             "value": "Processor"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Processeur"
+          }
         }
       }
     },
@@ -1899,7 +2931,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Processor Under Heavy Load"
+            "value": "Processor under heavy load"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Processeur très sollicité"
           }
         }
       }
@@ -1912,6 +2950,12 @@
             "state": "translated",
             "value": "Process"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Processus"
+          }
         }
       }
     },
@@ -1922,6 +2966,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Docker project"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Projet Docker"
           }
         }
       }
@@ -1934,6 +2984,12 @@
             "state": "translated",
             "value": "Period"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Période"
+          }
         }
       }
     },
@@ -1944,6 +3000,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quit"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitter"
           }
         }
       }
@@ -1956,6 +3018,12 @@
             "state": "translated",
             "value": "Quit Docker?"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitter Docker ?"
+          }
         }
       }
     },
@@ -1966,6 +3034,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quit Myactivities"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitter Myactivities"
           }
         }
       }
@@ -1978,6 +3052,12 @@
             "state": "translated",
             "value": "Search by name"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher un nom"
+          }
         }
       }
     },
@@ -1987,7 +3067,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restart Recommended"
+            "value": "Restart recommended"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redémarrage conseillé"
           }
         }
       }
@@ -2000,6 +3086,12 @@
             "state": "translated",
             "value": "Restart"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redémarrer"
+          }
         }
       }
     },
@@ -2010,6 +3102,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restart the Mac?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redémarrer le Mac ?"
           }
         }
       }
@@ -2022,6 +3120,12 @@
             "state": "translated",
             "value": "Restart…"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redémarrer…"
+          }
         }
       }
     },
@@ -2032,6 +3136,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Resource"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ressource"
           }
         }
       }
@@ -2044,6 +3154,12 @@
             "state": "translated",
             "value": "Back"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retour"
+          }
         }
       }
     },
@@ -2054,6 +3170,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Settings"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages"
           }
         }
       }
@@ -2066,6 +3188,12 @@
             "state": "translated",
             "value": "System Settings: apps and services that open automatically"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages Système : apps et services lancés automatiquement"
+          }
         }
       }
     },
@@ -2076,6 +3204,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Settings…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages…"
           }
         }
       }
@@ -2088,6 +3222,12 @@
             "state": "translated",
             "value": "Restore"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rétablir"
+          }
         }
       }
     },
@@ -2098,6 +3238,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Idle"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans activité"
           }
         }
       }
@@ -2110,6 +3256,12 @@
             "state": "translated",
             "value": "No connection for 2 h"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans connexion depuis 2 h"
+          }
         }
       }
     },
@@ -2120,6 +3272,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Without full disk access, protected data is not measured, and macOS may ask for access to Desktop, Documents, Downloads or other apps’ data."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans l’accès complet au disque, les données protégées ne sont pas mesurées, et macOS peut demander l’accès au Bureau, aux Documents, aux Téléchargements ou aux données d’autres apps."
           }
         }
       }
@@ -2132,6 +3290,12 @@
             "state": "translated",
             "value": "Server"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serveur"
+          }
         }
       }
     },
@@ -2143,6 +3307,12 @@
             "state": "translated",
             "value": "Server Atlas"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serveur Atlas"
+          }
         }
       }
     },
@@ -2150,6 +3320,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sessions"
+          }
+        },
+        "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Sessions"
@@ -2163,7 +3339,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Code Sessions"
+            "value": "Claude Code sessions"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sessions Claude Code"
           }
         }
       }
@@ -2176,6 +3358,12 @@
             "state": "translated",
             "value": "If the item is in use"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si l’élément est utilisé"
+          }
         }
       }
     },
@@ -2186,6 +3374,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Simulator"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simulateur"
           }
         }
       }
@@ -2198,6 +3392,12 @@
             "state": "translated",
             "value": "Simulators"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simulateurs"
+          }
         }
       }
     },
@@ -2207,7 +3407,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS Simulators"
+            "value": "iOS simulators"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simulateurs iOS"
           }
         }
       }
@@ -2220,6 +3426,12 @@
             "state": "translated",
             "value": "Under pressure"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sous pression"
+          }
         }
       }
     },
@@ -2230,6 +3442,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sustained"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soutenu"
           }
         }
       }
@@ -2242,6 +3460,12 @@
             "state": "translated",
             "value": "Storage"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockage"
+          }
         }
       }
     },
@@ -2251,7 +3475,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage Nearly Full"
+            "value": "Storage nearly full"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockage presque plein"
           }
         }
       }
@@ -2264,6 +3494,12 @@
             "state": "translated",
             "value": "Storage…"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockage…"
+          }
         }
       }
     },
@@ -2273,7 +3509,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Sync"
+            "value": "File sync"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronisation de fichiers"
           }
         }
       }
@@ -2286,6 +3528,12 @@
             "state": "translated",
             "value": "Selection: %@ of memory"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélection : %@ de mémoire"
+          }
         }
       }
     },
@@ -2297,6 +3545,12 @@
             "state": "translated",
             "value": "Selection: %@ of processor"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélection : %@ du processeur"
+          }
         }
       }
     },
@@ -2306,7 +3560,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Select Inactive"
+            "value": "Select inactive"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionner les inactifs"
           }
         }
       }
@@ -2317,7 +3577,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Select Inactive"
+            "value": "Select inactive"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionner les inactives"
           }
         }
       }
@@ -2330,6 +3596,12 @@
             "state": "translated",
             "value": "Size"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taille"
+          }
         }
       }
     },
@@ -2339,7 +3611,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "CPU Time"
+            "value": "CPU time"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temps de calcul"
           }
         }
       }
@@ -2352,6 +3630,12 @@
             "state": "translated",
             "value": "Done"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminer"
+          }
         }
       }
     },
@@ -2362,6 +3646,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Always"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toujours"
           }
         }
       }
@@ -2374,6 +3664,12 @@
             "state": "translated",
             "value": "All"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous"
+          }
         }
       }
     },
@@ -2383,7 +3679,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Whole Disk"
+            "value": "Whole disk"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout le disque"
           }
         }
       }
@@ -2396,6 +3698,12 @@
             "state": "translated",
             "value": "Three gauges, one diagnosis"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trois mesures, un diagnostic"
+          }
         }
       }
     },
@@ -2406,6 +3714,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Very high"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Très élevé"
           }
         }
       }
@@ -2418,6 +3732,12 @@
             "state": "translated",
             "value": "Kind"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
         }
       }
     },
@@ -2428,6 +3748,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "One click stops an item. A confirmation appears if it is in use."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un clic suffit pour arrêter un élément. Une confirmation s’affiche s’il est en cours d’utilisation."
           }
         }
       }
@@ -2440,6 +3766,12 @@
             "state": "translated",
             "value": "A simulator did not shut down."
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un simulateur ne s’est pas éteint."
+          }
         }
       }
     },
@@ -2450,6 +3782,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Work still in progress will be interrupted."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un travail encore en cours sera interrompu."
           }
         }
       }
@@ -2462,6 +3800,12 @@
             "state": "translated",
             "value": "A session"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une session"
+          }
         }
       }
     },
@@ -2473,6 +3817,12 @@
             "state": "translated",
             "value": "A Claude Code session is open on Nimbus and can use this simulator."
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une session Claude Code est ouverte sur Nimbus et peut utiliser ce simulateur."
+          }
         }
       }
     },
@@ -2482,7 +3832,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Memory Usage"
+            "value": "Memory usage"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisation de la mémoire"
           }
         }
       }
@@ -2493,7 +3849,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Processor Usage"
+            "value": "Processor usage"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisation du processeur"
           }
         }
       }
@@ -2506,6 +3868,12 @@
             "state": "translated",
             "value": "Processor usage, next to the icon"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisation du processeur, à côté de l’icône"
+          }
         }
       }
     },
@@ -2515,7 +3883,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "In Use"
+            "value": "In use"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisés"
           }
         }
       }
@@ -2528,6 +3902,12 @@
             "state": "translated",
             "value": "Utility, never in the foreground"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilitaire, jamais au premier plan"
+          }
         }
       }
     },
@@ -2538,6 +3918,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Version %@ available"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@ disponible"
           }
         }
       }
@@ -2550,6 +3936,12 @@
             "state": "translated",
             "value": "Videos"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vidéos"
+          }
         }
       }
     },
@@ -2560,6 +3952,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Here is your Mac,\nright now"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voici votre Mac,\nen ce moment"
           }
         }
       }
@@ -2572,6 +3970,12 @@
             "state": "translated",
             "value": "today at %@"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aujourd’hui à %@"
+          }
         }
       }
     },
@@ -2582,6 +3986,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "calculating"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "calcul en cours"
           }
         }
       }
@@ -2594,6 +4004,12 @@
             "state": "translated",
             "value": "and %lld others"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "et %lld autres"
+          }
         }
       }
     },
@@ -2605,6 +4021,12 @@
             "state": "translated",
             "value": "up to %@"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jusqu’à %@"
+          }
         }
       }
     },
@@ -2612,6 +4034,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS"
+          }
+        },
+        "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "macOS"
@@ -2627,6 +4055,12 @@
             "state": "translated",
             "value": "macOS 27.3.1 · up to 31 GB to free"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 27.3.1 · jusqu’à 31 Go à libérer"
+          }
         }
       }
     },
@@ -2637,6 +4071,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS refused the request. You can still restart from the Apple menu."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS a refusé la demande. Le redémarrage reste possible depuis le menu Pomme."
           }
         }
       }
@@ -2649,6 +4089,12 @@
             "state": "translated",
             "value": "macOS and short tasks"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS et tâches brèves"
+          }
         }
       }
     },
@@ -2659,6 +4105,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS did not allow reading these folders. Their size is missing from the totals."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS n’a pas autorisé la lecture de ces dossiers. Leur taille manque dans les totaux."
           }
         }
       }
@@ -2671,6 +4123,12 @@
             "state": "translated",
             "value": "macOS · windows and displays"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS · fenêtres et écrans"
+          }
         }
       }
     },
@@ -2681,6 +4139,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS · iCloud and online storage"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS · iCloud et espaces en ligne"
           }
         }
       }
@@ -2693,6 +4157,12 @@
             "state": "translated",
             "value": "of %@"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sur %@"
+          }
         }
       }
     },
@@ -2703,6 +4173,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "“%@”: %@, measured at %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » : %@, mesurés à %@"
           }
         }
       }
@@ -2715,6 +4191,12 @@
             "state": "translated",
             "value": "“%@” could not be found or read."
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » est introuvable ou n’a pas pu être lu."
+          }
         }
       }
     },
@@ -2725,6 +4207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Allow it in System Settings, General, Login Items."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À autoriser dans Réglages Système, Général, Ouverture."
           }
         }
       }
@@ -2737,6 +4225,12 @@
             "state": "translated",
             "value": "High"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Élevée"
+          }
         }
       }
     },
@@ -2746,7 +4240,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ignored Items"
+            "value": "Ignored items"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Éléments ignorés"
           }
         }
       }
@@ -2759,6 +4259,12 @@
             "state": "translated",
             "value": "Shut down"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Éteindre"
+          }
         }
       }
     },
@@ -2769,6 +4275,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Shut down “Nimbus Tests”?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Éteindre « Nimbus Tests » ?"
           }
         }
       }
