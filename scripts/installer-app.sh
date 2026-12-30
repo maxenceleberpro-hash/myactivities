@@ -16,6 +16,7 @@ xcodegen generate --quiet
 xcodebuild -project Myactivities.xcodeproj -scheme Myactivities -configuration Release -derivedDataPath "$WORK/build" build > "$WORK/build.log" 2>&1 \
   || { grep -E "error:" "$WORK/build.log" >&2 || tail -20 "$WORK/build.log" >&2; stop "The build failed." }
 APP="$WORK/build/Build/Products/Release/Myactivities.app"
+scripts/ajouter-cli.sh "$APP" || stop "The command line build failed."
 codesign --verify --strict --deep "$APP" || stop "The signature is not valid."
 
 # L'ancienne version ne disparaît qu'une fois la nouvelle en place.

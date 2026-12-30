@@ -1,6 +1,8 @@
 build/
 Myactivities.xcodeproj/
 .build/
+.swiftpm/
+xcuserdata/
 DerivedData/
 .DS_Store
 dist/
