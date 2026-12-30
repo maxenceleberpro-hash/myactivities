@@ -164,7 +164,7 @@ extension Diagnosis {
         switch item.kind {
         case .system(let task): task.exported.name
         case .build: "Build tools"
-        case .detached: item.name.replacingOccurrences(of: " (invisible)", with: " (headless)")
+        case .detached: item.name + " (headless)"
         default: item.name
         }
     }
@@ -257,7 +257,7 @@ public struct UsageHistory: Codable, Sendable, Equatable {
             case .system: let task = Diagnosis.task(entry).exported; id = "system:" + task.code; name = task.name; kind = "macos"
             case .server: kind = "dev_server"
             case .session: kind = "claude_session"
-            case .detached: kind = "orphan"; name = name.replacingOccurrences(of: " (invisible)", with: " (headless)"); id = "detached:" + name
+            case .detached: kind = "orphan"; name += " (headless)"; id = "detached:" + name
             case .build: name = "Build tools"
             case .app, .process, .service, .simulator: break
             }

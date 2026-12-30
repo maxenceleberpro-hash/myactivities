@@ -31,7 +31,7 @@ import Observation
         #else
         guard let identifier = Bundle.main.bundleIdentifier else { return }
         // Une app signée localement n'a pas d'équipe : elle ne peut pas vérifier l'auteur d'une mise à jour.
-        guard let team = AppInstaller.currentTeam() else { state = .failed("La signature de cette version n’est pas valide."); return }
+        guard let team = AppInstaller.currentTeam() else { state = .failed(String(localized: "La signature de cette version n’est pas valide.")); return }
         state = .installing
         let target = Bundle.main.bundleURL, folder = Self.folder, installer = AppInstaller(identifier: identifier, team: team)
         Task {
@@ -42,10 +42,10 @@ import Observation
                 NSApp.perform(#selector(NSApplication.terminate), with: nil, afterDelay: 0)
             } catch {
                 let reason = switch error as? AppUpdateError {
-                case .unreadable: "Le fichier de mise à jour est illisible."
-                case .untrusted: "La signature de cette version n’est pas valide."
-                case .notWritable: "Le dossier de l’app n’est pas modifiable."
-                case nil: "L’installation a échoué."
+                case .unreadable: String(localized: "Le fichier de mise à jour est illisible.")
+                case .untrusted: String(localized: "La signature de cette version n’est pas valide.")
+                case .notWritable: String(localized: "Le dossier de l’app n’est pas modifiable.")
+                case nil: String(localized: "L’installation a échoué.")
                 }
                 state = .failed(reason)
             }

@@ -207,8 +207,8 @@ public actor Monitor {
         let id = String(argument[range.upperBound...].prefix(36))
         guard id.count == 36 else { return nil }
         let root = String(argument[..<range.upperBound])
-        guard let data = FileManager.default.contents(atPath: root + id + "/device.plist"), let entry = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any] else { return Simulator(id: id, name: "Simulateur", platform: "iOS") }
-        return Simulator(id: id, name: entry["name"] as? String ?? "Simulateur", platform: platform(entry["runtime"] as? String ?? ""))
+        guard let data = FileManager.default.contents(atPath: root + id + "/device.plist"), let entry = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any] else { return Simulator(id: id, name: Simulator.fallbackName, platform: "iOS") }
+        return Simulator(id: id, name: entry["name"] as? String ?? Simulator.fallbackName, platform: platform(entry["runtime"] as? String ?? ""))
     }
 
     static func platform(_ runtime: String) -> String {

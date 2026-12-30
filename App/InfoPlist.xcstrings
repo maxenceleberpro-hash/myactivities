@@ -1,0 +1,22 @@
+{
+  "sourceLanguage": "fr",
+  "strings": {
+    "NSAppleEventsUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Myactivities asks macOS to restart when this action is confirmed."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Myactivities demande à macOS de redémarrer lorsque cette action est confirmée."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

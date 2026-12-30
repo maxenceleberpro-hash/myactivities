@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import MyactivitiesCore
 
-@Suite struct JournalTests {
+@Suite(.french) struct JournalTests {
     private let noon = Calendar.current.date(bySettingHour: 12, minute: 0, second: 0, of: Date(timeIntervalSince1970: 1_800_000_000))!
     private let app = RunningApp(pid: 10, bundleID: "a", name: "Outil", path: "/Applications/Outil.app", regular: false)
 
@@ -132,7 +132,7 @@ import Testing
         #expect(lines[1] == "\"Nom; \"\"spécial\"\"\";Utilisé;Au premier plan 1 min · arrêté;12,3;200;1,5")
         // Ce qui n'a pas de ligne reste compté : le total du Mac est conservé.
         #expect(lines[2] == "Non attribué;macOS;Noyau, petits processus et tâches brèves;37,7;;")
-        #expect(Diagnosis.cell("=1+1") == "'=1+1")
+        #expect(Diagnosis.cell("=1+1", separator: ";") == "'=1+1")
     }
 
     @Test func thirdPartyServicesAreNotMacOS() {
@@ -145,7 +145,7 @@ import Testing
     }
 }
 
-@Suite struct DetachedTests {
+@Suite(.french) struct DetachedTests {
     private let chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", claude = "/Users/x/Library/Application Support/Claude/claude-code/claude.app/Contents/MacOS/claude"
 
     private func classify(_ processes: [ProcessSample], headless: Set<pid_t> = [], driven: Set<pid_t> = [], now: Date = Date()) -> [Item] {

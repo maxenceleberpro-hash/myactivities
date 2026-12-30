@@ -34,9 +34,9 @@ final class StatusItemController: NSObject {
     private func showContextMenu() {
         close()
         let menu = NSMenu()
-        menu.addItem(withTitle: "Réglages…", action: #selector(settings), keyEquivalent: "").target = self
+        menu.addItem(withTitle: String(localized: "Réglages…"), action: #selector(settings), keyEquivalent: "").target = self
         menu.addItem(.separator())
-        menu.addItem(withTitle: "Quitter Myactivities", action: #selector(NSApplication.terminate), keyEquivalent: "")
+        menu.addItem(withTitle: String(localized: "Quitter Myactivities"), action: #selector(NSApplication.terminate), keyEquivalent: "")
         item.menu = menu
         item.button?.performClick(nil)
         item.menu = nil
@@ -101,7 +101,7 @@ final class StatusItemController: NSObject {
         item.button?.image = StatusIcon.image(level: report.level, cause: report.cause)
         item.button?.title = text.isEmpty ? "" : " " + text
         item.button?.font = .monospacedDigitSystemFont(ofSize: NSFont.systemFontSize, weight: .regular)
-        item.button?.setAccessibilityLabel("Myactivities, \(report.title)")
+        item.button?.setAccessibilityLabel(String(localized: "Myactivities, \(report.title)"))
     }
 }
 

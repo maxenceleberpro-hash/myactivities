@@ -10,6 +10,7 @@ let package = Package(
         .executable(name: "myactivities", targets: ["MyactivitiesCLI"]),
     ],
     targets: [
+        // Textes en français et en anglais : la table anglaise est dans le code (Localization/EnglishText.swift).
         .target(name: "MyactivitiesCore"),
         // Commandes et serveur MCP. Séparés du programme pour être testés.
         .target(name: "MyactivitiesTools", dependencies: ["MyactivitiesCore"]),

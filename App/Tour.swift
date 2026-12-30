@@ -120,12 +120,12 @@ private struct TourView: View {
             Text(detail).font(.system(size: 17)).lineSpacing(3).padding(.top, 12)
             HStack(spacing: 8) {
                 Button(action: tour.advance) {
-                    Text(tour.step == .list ? "Terminer" : "Continuer").font(.system(size: 15, weight: .semibold)).foregroundStyle(Color(red: 0.06, green: 0.15, blue: 0.25))
+                    Text(tour.step == .list ? String(localized: "Terminer") : String(localized: "Continuer")).font(.system(size: 15, weight: .semibold)).foregroundStyle(Color(red: 0.06, green: 0.15, blue: 0.25))
                         .padding(.horizontal, 24).frame(height: 44).background(.white, in: .capsule).contentShape(.capsule)
                 }
                 .hoverHighlight(.capsule, color: .black).keyboardShortcut(.defaultAction)
                 Button(action: tour.goBack) {
-                    Text(tour.step == .icon ? "Passer" : "Retour").font(.system(size: 15, weight: .medium)).padding(.horizontal, 18).frame(height: 44).contentShape(.capsule)
+                    Text(tour.step == .icon ? String(localized: "Passer") : String(localized: "Retour")).font(.system(size: 15, weight: .medium)).padding(.horizontal, 18).frame(height: 44).contentShape(.capsule)
                 }
                 .hoverHighlight(.capsule, color: .white, strength: 0.14)
                 Spacer()
@@ -141,17 +141,17 @@ private struct TourView: View {
 
     private var title: String {
         switch tour.step {
-        case .icon: "Myactivities est ici"
-        case .gauges: "Trois mesures, un\u{a0}diagnostic"
-        case .list: "Ce qui occupe votre\u{a0}Mac"
+        case .icon: String(localized: "Myactivities est ici")
+        case .gauges: String(localized: "Trois mesures, un\u{a0}diagnostic")
+        case .list: String(localized: "Ce qui occupe votre\u{a0}Mac")
         }
     }
 
     private var detail: String {
         switch tour.step {
-        case .icon: "L’aiguille monte quand le Mac est très sollicité. Un\u{a0}clic ouvre le menu."
-        case .gauges: "La ressource qui ralentit le Mac est mise en avant. Cliquez sur une mesure pour voir ce qui l’occupe."
-        case .list: "Un clic suffit pour arrêter un élément. Une confirmation s’affiche s’il est en cours d’utilisation."
+        case .icon: String(localized: "L’aiguille monte quand le Mac est très sollicité. Un\u{a0}clic ouvre le menu.")
+        case .gauges: String(localized: "La ressource qui ralentit le Mac est mise en avant. Cliquez sur une mesure pour voir ce qui l’occupe.")
+        case .list: String(localized: "Un clic suffit pour arrêter un élément. Une confirmation s’affiche s’il est en cours d’utilisation.")
         }
     }
 }

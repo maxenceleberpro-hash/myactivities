@@ -3,11 +3,11 @@ import MyactivitiesCore
 import SwiftUI
 
 extension StorageModel.Page {
-    var title: String { switch self { case .explorer: "Explorateur"; case .large: "Gros fichiers" } }
+    var title: String { switch self { case .explorer: String(localized: "Explorateur"); case .large: String(localized: "Gros fichiers") } }
 }
 
 extension FileKind {
-    var title: String { switch self { case .video: "Vidéos"; case .image: "Images"; case .audio: "Audio"; case .archive: "Archives et disques"; case .document: "Documents"; case .other: "Autres" } }
+    var title: String { switch self { case .video: String(localized: "Vidéos"); case .image: String(localized: "Images"); case .audio: String(localized: "Audio"); case .archive: String(localized: "Archives et disques"); case .document: String(localized: "Documents"); case .other: String(localized: "Autres") } }
     var symbol: String { switch self { case .video: "film"; case .image: "photo"; case .audio: "waveform"; case .archive: "archivebox"; case .document: "doc.text"; case .other: "doc" } }
 }
 
@@ -41,7 +41,7 @@ struct StorageView: View {
                 ToolbarItem(placement: .principal) {
                     Picker("Affichage", selection: $model.page) { ForEach(StorageModel.Page.allCases, id: \.self) { Text($0.title).tag($0) } }.pickerStyle(.segmented)
                 }
-                ToolbarItem(placement: .primaryAction) { LocationMenu(title: "Nouvelle analyse", model: model, window: window) }
+                ToolbarItem(placement: .primaryAction) { LocationMenu(title: String(localized: "Nouvelle analyse"), model: model, window: window) }
             }
         }
     }
@@ -104,7 +104,7 @@ private struct ScanningView: View {
         VStack(spacing: 14) {
             ProgressView()
             Text("Analyse de « \(StorageModel.name(of: model.target)) »").font(.headline)
-            Text("\(progress.files.formatted()) fichiers, \(Format.disk(progress.bytes))").monospacedDigit().foregroundStyle(.secondary)
+            Text("\(progress.files.formatted(.number.locale(Localization.locale))) fichiers, \(Format.disk(progress.bytes))").monospacedDigit().foregroundStyle(.secondary)
             Text(StorageModel.readable(progress.folder)).font(.callout).foregroundStyle(.tertiary).lineLimit(1).truncationMode(.middle).frame(width: 480)
             Button("Annuler") { model.stop() }.buttonStyle(.glass).keyboardShortcut(.cancelAction)
         }
@@ -200,7 +200,7 @@ private struct ExplorerHeader: View {
                     }
                 }
                 .font(.system(size: 17, weight: .semibold))
-                Text("\(Format.disk(folder.bytes)), \(folder.files.formatted()) \(folder.files > 1 ? "fichiers" : "fichier")").monospacedDigit().foregroundStyle(.secondary)
+                Text("\(Format.disk(folder.bytes)), \(folder.files.formatted(.number.locale(Localization.locale))) \(Format.noun(folder.files, "fichier", "fichiers"))").monospacedDigit().foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)
             if let volume = model.volume { VolumeBar(volume: volume, analysed: model.scan?.root.bytes ?? 0).frame(width: 282) }
@@ -234,7 +234,7 @@ private struct VolumeBar: View {
             }
             .frame(height: 8)
         }
-        .help(part > 0 ? "En bleu, l’emplacement analysé : \(Format.disk(part))\nEn gris, le reste de l’espace occupé : \(Format.disk(used - part))" : "\(Format.disk(used)) occupés")
+        .help(part > 0 ? String(localized: "En bleu, l’emplacement analysé : \(Format.disk(part))\nEn gris, le reste de l’espace occupé : \(Format.disk(used - part))") : String(localized: "\(Format.disk(used)) occupés"))
         .accessibilityElement(children: .combine)
     }
 }
@@ -259,7 +259,7 @@ private struct BlocksView: View {
                         .onHover { hovered = $0 ? node.id : hovered == node.id ? nil : hovered }
                         .contextMenu { FileCommands(path: model.path(of: node)) }
                 }
-                if rest > 0, let frame = blocks.last { Block(model: model, node: nil, title: shown.isEmpty ? "Petits éléments" : "Autres", size: rest, share: Double(rest) / Double(max(folder.bytes, 1)), rank: .max, frame: frame, hovered: false, action: nil) }
+                if rest > 0, let frame = blocks.last { Block(model: model, node: nil, title: shown.isEmpty ? String(localized: "Petits éléments") : String(localized: "Autres"), size: rest, share: Double(rest) / Double(max(folder.bytes, 1)), rank: .max, frame: frame, hovered: false, action: nil) }
             }
         }
         .overlay { if folder.bytes == 0 { Text("Dossier vide").foregroundStyle(.secondary) } }
@@ -363,9 +363,9 @@ private struct ContentList: View {
                         .background(.primary.opacity(hovered == node.id ? 0.07 : 0), in: .rect(cornerRadius: 10))
                         .onHover { hovered = $0 ? node.id : hovered == node.id ? nil : hovered }
                         .contextMenu { FileCommands(path: path) }
-                        .help(node.isFolder ? "\(node.files.formatted()) \(node.files > 1 ? "fichiers" : "fichier")" : node.name)
+                        .help(node.isFolder ? String(localized: "\(node.files.formatted(.number.locale(Localization.locale))) \(Format.noun(node.files, "fichier", "fichiers"))") : node.name)
                 }
-                if folder.small > 0 { line(icon: Image(systemName: "square.stack.3d.up"), title: "Petits éléments", size: folder.small, color: Hue.color(.max, scheme), opens: false).foregroundStyle(.secondary).help("Moins de 1 Mo chacun") }
+                if folder.small > 0 { line(icon: Image(systemName: "square.stack.3d.up"), title: String(localized: "Petits éléments"), size: folder.small, color: Hue.color(.max, scheme), opens: false).foregroundStyle(.secondary).help("Moins de 1 Mo chacun") }
             }
             .padding(EdgeInsets(top: 0, leading: 6, bottom: 12, trailing: 10))
         }

@@ -15,6 +15,8 @@ public struct RunningApp: Sendable, Equatable {
 }
 
 public struct Simulator: Sendable, Equatable, Hashable {
+    /// Nom donné quand la fiche de l'appareil ne se lit pas. Traduit à l'affichage.
+    public static let fallbackName = "Simulator"
     public var id: String
     public var name: String
     public var platform: String
@@ -68,7 +70,7 @@ public enum SystemTask: Sendable, Equatable, Hashable {
         return result
     }()
 
-    /// Services qui calculent souvent et dont le nom ne dit rien.
+    /// Services qui calculent souvent et dont le nom ne dit rien. Textes du catalogue, à traduire avec `tr(key:)`.
     static let roles: [String: String] = [
         "launchd": "lancement des services", "tccd": "autorisations des apps", "bluetoothd": "Bluetooth", "mDNSResponder": "réseau",
         "fseventsd": "suivi des modifications de fichiers", "runningboardd": "gestion des apps ouvertes", "airportd": "Wi-Fi",
@@ -79,31 +81,32 @@ public enum SystemTask: Sendable, Equatable, Hashable {
 
     public init(process name: String) { self = Self.names[name] ?? .other(name) }
 
+    /// Nom affiché dans l'interface, traduit.
     public var title: String {
         switch self {
         case .spotlight: "Spotlight"
-        case .fileSync: "Synchronisation de fichiers"
-        case .photos: "Analyse des photos"
+        case .fileSync: tr("Synchronisation de fichiers")
+        case .photos: tr("Analyse des photos")
         case .timeMachine: "Time Machine"
-        case .updates: "Mises à jour"
-        case .security: "Contrôles de sécurité"
-        case .display: "Affichage"
-        case .simulators: "Services des simulateurs"
+        case .updates: tr("Mises à jour")
+        case .security: tr("Contrôles de sécurité")
+        case .display: tr("Affichage")
+        case .simulators: tr("Services des simulateurs")
         case .other(let name): name
         }
     }
 
     public var explanation: String {
         switch self {
-        case .spotlight: "Indexation probable"
-        case .fileSync: "macOS · iCloud et espaces en ligne"
-        case .photos: "macOS · reconnaissance dans Photos"
-        case .timeMachine: "macOS · sauvegarde"
-        case .updates: "macOS · téléchargement ou préparation"
-        case .security: "macOS · vérification des apps"
-        case .display: "macOS · fenêtres et écrans"
-        case .simulators: "Xcode · partagés entre les simulateurs"
-        case .other(let name): Self.roles[name].map { "macOS · " + $0 } ?? "Processus de macOS"
+        case .spotlight: tr("Indexation probable")
+        case .fileSync: "macOS · " + tr("iCloud et espaces en ligne")
+        case .photos: "macOS · " + tr("reconnaissance dans Photos")
+        case .timeMachine: "macOS · " + tr("sauvegarde")
+        case .updates: "macOS · " + tr("téléchargement ou préparation")
+        case .security: "macOS · " + tr("vérification des apps")
+        case .display: "macOS · " + tr("fenêtres et écrans")
+        case .simulators: "Xcode · " + tr("partagés entre les simulateurs")
+        case .other(let name): Self.roles[name].map { "macOS · " + tr(key: $0) } ?? tr("Processus de macOS")
         }
     }
 
@@ -124,13 +127,13 @@ public enum SystemTask: Sendable, Equatable, Hashable {
     /// Dans une phrase : « Principalement … ».
     var phrase: String {
         switch self {
-        case .spotlight: "l’indexation Spotlight"
-        case .fileSync: "la synchronisation de fichiers"
-        case .photos: "l’analyse des photos"
-        case .updates: "les mises à jour"
-        case .security: "les contrôles de sécurité"
-        case .display: "l’affichage"
-        case .simulators: "les services des simulateurs"
+        case .spotlight: tr("l’indexation Spotlight")
+        case .fileSync: tr("la synchronisation de fichiers")
+        case .photos: tr("l’analyse des photos")
+        case .updates: tr("les mises à jour")
+        case .security: tr("les contrôles de sécurité")
+        case .display: tr("l’affichage")
+        case .simulators: tr("les services des simulateurs")
         case .timeMachine, .other: title
         }
     }
@@ -198,8 +201,9 @@ struct Classifier {
         }
         for process in processes where isDetached(process, owner) {
             // Le programme principal d'une app porte son nom. Un outil rangé dans l'app garde le sien.
+            // Le nom ne contient pas « (invisible) » : celui-ci s'ajoute à l'affichage, selon la langue.
             let bundle = Self.bundle(in: process.path).flatMap { process.path.hasPrefix($0 + "/Contents/MacOS/") ? (($0 as NSString).lastPathComponent as NSString).deletingPathExtension : nil }
-            let name = bundle.map { $0 + " (invisible)" } ?? process.name, id = "detached:" + name
+            let name = bundle ?? process.name, id = "detached:" + name
             var item = items[id] ?? Item(id: id, kind: .detached, name: name)
             item.roots.append(process.key)
             items[id] = item
@@ -274,7 +278,7 @@ struct Classifier {
 
     private func fallback(for process: ProcessSample, _ byPid: [pid_t: ProcessSample], _ items: inout [String: Item]) -> String {
         if process.uid == me, Self.builders.contains(process.name) {
-            if items["build"] == nil { items["build"] = Item(id: "build", kind: .build, name: "Compilation") }
+            if items["build"] == nil { items["build"] = Item(id: "build", kind: .build, name: "Build tools") }
             return "build"
         }
         // Un outil lancé par une app lui appartient : l'arrêter couperait une de ses fonctions. Cas réel : les extensions Python de Claude.
@@ -285,8 +289,10 @@ struct Classifier {
             return id
         }
         if process.uid != me || Self.isSystem(process.path) || Self.isSimulatorService(process) {
-            let task = Self.isSimulatorService(process) ? .simulators : SystemTask(process: process.name), id = "system:" + task.title
-            if items[id] == nil { items[id] = Item(id: id, kind: .system(task), name: task.title) }
+            let task = Self.isSimulatorService(process) ? .simulators : SystemTask(process: process.name)
+            // Identifiant en anglais, indépendant de la langue : il sert de clé dans le journal.
+            let id = "system:" + task.exported.code
+            if items[id] == nil { items[id] = Item(id: id, kind: .system(task), name: task.exported.name) }
             return id
         }
         let id = "process:" + process.name
@@ -333,5 +339,18 @@ struct Classifier {
         var parts = path.split(separator: "/").map(String.init)
         while parts.count > 3, let last = parts.last, genericFolders.contains(last.lowercased()) { parts.removeLast() }
         return parts.last
+    }
+}
+
+extension Item {
+    /// Nom affiché : traduit. Le nom réel (`name`) reste celui du journal et du JSON, indépendant de la langue.
+    public var displayName: String {
+        switch kind {
+        case .system(let task): task.title
+        case .build: tr("Compilation")
+        case .detached: tr("\(name) (invisible)")
+        case .simulator(let simulator) where simulator.name == Simulator.fallbackName: tr("Simulateur")
+        default: name
+        }
     }
 }

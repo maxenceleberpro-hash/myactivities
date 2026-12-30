@@ -89,7 +89,7 @@ public struct Gauge: Sendable, Identifiable, Equatable {
     public var fill: Fill
     public var id: String { resource.rawValue }
     public init(resource: Resource, value: String, state: String, level: Level, fill: Fill) { self.resource = resource; self.value = value; self.state = state; self.level = level; self.fill = fill }
-    public var title: String { switch resource { case .cpu: "Processeur"; case .memory: "Mémoire"; case .storage: "Stockage" } }
+    public var title: String { switch resource { case .cpu: tr("Processeur"); case .memory: tr("Mémoire"); case .storage: tr("Stockage") } }
 }
 
 public struct RestartNotice: Sendable, Equatable {
@@ -130,11 +130,13 @@ public struct Report: Sendable, Equatable {
     }
 }
 
-/// Textes et nombres, au format français de macOS.
+/// Textes et nombres, selon la langue de l'interface. Le français garde ses conventions (virgule, « Go », espace
+/// avant le pourcentage) ; l'anglais utilise celles de macOS en anglais.
 public enum Format {
     public static func percent(_ share: Double) -> String {
         let value = share * 100
-        return value > 0 && value < 1 ? "< 1 %" : "\(Int(value.rounded())) %"
+        let number = value > 0 && value < 1 ? "< 1" : "\(Int(value.rounded()))"
+        return Localization.isFrench ? number + " %" : number + "%"
     }
 
     /// Mémoire : base 1 024, comme le Moniteur d'activité.
@@ -144,19 +146,20 @@ public enum Format {
 
     private static func size(_ bytes: Double, base: Double) -> String {
         let giga = bytes / (base * base * base)
-        if giga >= 0.95 { return decimal(giga, digits: giga >= 10 ? 0 : 1) + " Go" }
-        return "\(Int((bytes / (base * base)).rounded())) Mo"
+        if giga >= 0.95 { return decimal(giga, digits: giga >= 10 ? 0 : 1) + " " + tr("Go") }
+        return "\(Int((bytes / (base * base)).rounded())) " + tr("Mo")
     }
 
     static func decimal(_ value: Double, digits: Int) -> String {
-        String(format: "%.\(digits)f", value).replacingOccurrences(of: ".", with: ",")
+        let text = String(format: "%.\(digits)f", value)
+        return Localization.isFrench ? text.replacingOccurrences(of: ".", with: ",") : text
     }
 
     public static func duration(_ seconds: Double) -> String {
         let minutes = Int(seconds / 60)
-        if minutes < 1 { return "moins d’une minute" }
+        if minutes < 1 { return tr("moins d’une minute") }
         if minutes < 60 { return "\(minutes) min" }
-        return minutes < 48 * 60 ? "\(minutes / 60) h" : "\(minutes / 1440) jours"
+        return minutes < 48 * 60 ? "\(minutes / 60) h" : "\(minutes / 1440) " + tr("jours")
     }
 
     /// Temps de calcul ou d'utilisation : « 45 s », « 12 min », « 1 h 25 ».
@@ -165,8 +168,20 @@ public enum Format {
         if seconds < 60 { return "\(Int(max(seconds, 0))) s" }
         let minutes = Int(seconds / 60)
         if minutes < 60 { return "\(minutes) min" }
-        return minutes % 60 == 0 ? "\(minutes / 60) h" : "\(minutes / 60) h \(String(format: "%02d", minutes % 60))"
+        if minutes % 60 == 0 { return "\(minutes / 60) h" }
+        let rest = String(format: "%02d", minutes % 60)
+        return Localization.isFrench ? "\(minutes / 60) h \(rest)" : "\(minutes / 60) h \(rest) min"
     }
 
-    public static func count(_ number: Int, _ singular: String, _ plural: String) -> String { "\(number) \(number > 1 ? plural : singular)" }
+    /// Un nombre et son nom : « 1 session », « 2 sessions ». Le français met le singulier pour 0 et 1, l'anglais pour 1 seulement.
+    /// Les deux formes sont des expressions entières du catalogue, pour que l'ordre des mots puisse changer.
+    public static func count(_ number: Int, _ singular: L10n, _ plural: L10n) -> String {
+        "\(number) " + noun(number, singular, plural)
+    }
+
+    /// Le nom seul, accordé au nombre : pour les phrases où le nombre est déjà écrit ailleurs.
+    public static func noun(_ number: Int, _ singular: L10n, _ plural: L10n) -> String {
+        let isSingular = Localization.isFrench ? number <= 1 : number == 1
+        return tr(isSingular ? singular : plural)
+    }
 }

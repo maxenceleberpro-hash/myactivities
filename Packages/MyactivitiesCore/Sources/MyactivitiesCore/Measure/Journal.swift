@@ -216,6 +216,28 @@ struct Journal: Sendable {
     }
 }
 
+/// Les identifiants écrits avant la traduction contenaient des textes français. Ils sont ramenés à leur forme actuelle,
+/// pour que le journal déjà enregistré sur le Mac reste lisible et garde ses lignes.
+public enum LegacyIdentifiers {
+    static let systemCodes: [String: String] = [
+        "Spotlight": "spotlight", "Synchronisation de fichiers": "file_sync", "Analyse des photos": "photos", "Time Machine": "time_machine",
+        "Mises à jour": "updates", "Contrôles de sécurité": "security", "Affichage": "display", "Services des simulateurs": "simulator_services",
+    ]
+    static let suffix = " (invisible)"
+
+    /// Ancien identifiant (en français) vers l’identifiant stable. Sert aux journaux et aux réglages déjà écrits.
+    public static func key(_ key: String) -> String {
+        if key.hasPrefix("system:"), let code = systemCodes[String(key.dropFirst("system:".count))] { return "system:" + code }
+        if key.hasPrefix("detached:"), key.hasSuffix(suffix) { return String(key.dropLast(suffix.count)) }
+        return key
+    }
+
+    static func name(_ entry: JournalEntry) -> String {
+        guard entry.kind == .detached, entry.name.hasSuffix(suffix) else { return entry.name }
+        return String(entry.name.dropLast(suffix.count))
+    }
+}
+
 /// Un fichier par jour, sept jours au plus.
 struct JournalStore: Sendable {
     let folder: URL
@@ -227,7 +249,21 @@ struct JournalStore: Sendable {
     }
 
     func read(_ day: Date) -> [JournalHour] {
-        (try? Data(contentsOf: folder.appending(path: Self.name(day)))).flatMap { try? JSONDecoder().decode([JournalHour].self, from: $0) } ?? []
+        let hours = (try? Data(contentsOf: folder.appending(path: Self.name(day)))).flatMap { try? JSONDecoder().decode([JournalHour].self, from: $0) } ?? []
+        return hours.map(Self.normalized)
+    }
+
+    /// Fusionne les entrées dont l'identifiant a changé depuis leur écriture.
+    static func normalized(_ hour: JournalHour) -> JournalHour {
+        var result = hour
+        result.entries = [:]
+        for (key, entry) in hour.entries {
+            var entry = entry
+            entry.name = LegacyIdentifiers.name(entry)
+            let id = LegacyIdentifiers.key(key)
+            if var existing = result.entries[id] { existing.add(entry); result.entries[id] = existing } else { result.entries[id] = entry }
+        }
+        return result
     }
 
     /// Les heures doivent appartenir au même jour.

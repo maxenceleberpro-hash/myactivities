@@ -66,7 +66,7 @@ import Observation
         let open = NSOpenPanel()
         open.canChooseDirectories = true
         open.canChooseFiles = false
-        open.prompt = "Analyser"
+        open.prompt = String(localized: "Analyser")
         let answer: (NSApplication.ModalResponse) -> Void = { [weak self] in if $0 == .OK, let url = open.url { self?.start(url.path) } }
         if let window { open.beginSheetModal(for: window, completionHandler: answer) } else { open.begin(completionHandler: answer) }
     }
@@ -92,7 +92,7 @@ import Observation
         return title
     }
     func title(at index: Int) -> String { index == 0 ? Self.name(of: scan?.path ?? target) : FileManager.default.displayName(atPath: path(at: index)) }
-    static func name(of target: String) -> String { target == DiskScanner.wholeDisk ? "Tout le disque" : target == DiskScanner.home ? "Dossier personnel" : FileManager.default.displayName(atPath: target) }
+    static func name(of target: String) -> String { target == DiskScanner.wholeDisk ? String(localized: "Tout le disque") : target == DiskScanner.home ? String(localized: "Dossier personnel") : FileManager.default.displayName(atPath: target) }
 
     private static func readVolume(_ path: String) -> Volume? {
         guard let values = try? URL(filePath: path).resourceValues(forKeys: [.volumeTotalCapacityKey, .volumeAvailableCapacityKey]), let total = values.volumeTotalCapacity, let free = values.volumeAvailableCapacity, total > 0 else { return nil }
