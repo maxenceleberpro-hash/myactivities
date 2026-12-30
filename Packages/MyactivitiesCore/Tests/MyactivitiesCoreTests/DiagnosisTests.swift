@@ -3,7 +3,7 @@ import Testing
 @testable import MyactivitiesCore
 
 /// Un Mac simulé, avec des données fictives. Le temps avance à la demande.
-private struct FakeMac {
+struct FakeMac {
     var processes: [ProcessSample] = []
     var sessions: [pid_t: ClaudeSession] = [:]
     var ports: [pid_t: PortUse] = [:]
@@ -68,7 +68,7 @@ private struct FakeMac {
     func rows(_ kind: ReportSection.Kind, _ selection: Resource? = nil) -> [Row] { diagnosis.report(selection: selection).sections.first { $0.kind == kind }?.rows ?? [] }
 }
 
-@Suite struct ClassifierTests {
+@Suite(.french) struct ClassifierTests {
     @Test func everyProcessHasOneOwner() {
         var mac = FakeMac(); mac.run(5)
         let owned = mac.diagnosis.items.flatMap(\.pids)
@@ -85,7 +85,7 @@ private struct FakeMac {
         #expect(server.parent == "session:42" && server.connections == 4)
         // Le lanceur est arrêté avec le serveur, sinon il pourrait le relancer. Jamais la session.
         #expect(Set(server.roots.map(\.pid)) == [50, 51, 52])
-        #expect(mac.item("system:Spotlight") != nil && mac.item("system:Synchronisation de fichiers") != nil)
+        #expect(mac.item("system:spotlight") != nil && mac.item("system:file_sync") != nil)
     }
 
     /// Situation relevée le 23 décembre 2026 : Claude lance ses sessions depuis un autre dossier, par un intermédiaire.
@@ -107,7 +107,7 @@ private struct FakeMac {
         #expect(mac.item("process:SimMetalHost") == nil)
         #expect(mac.item("simulator:A")?.pids.contains { $0.pid == 93 } == true)
         mac.add(62, "/Library/Developer/PrivateFrameworks/launchd_sim"); mac.simulators[62] = Simulator(id: "B", name: "B", platform: "iOS"); mac.run(5)
-        let shared = try #require(mac.item("system:Services des simulateurs"))
+        let shared = try #require(mac.item("system:simulator_services"))
         #expect(mac.diagnosis.button(shared) == nil)
     }
 
@@ -130,7 +130,7 @@ private struct FakeMac {
     }
 }
 
-@Suite struct DiagnosisTests {
+@Suite(.french) struct DiagnosisTests {
     @Test func nothingIsClaimedBeforeTheFirstMeasure() {
         for report in [Diagnosis().report(), Diagnosis().report(selection: .storage), Diagnosis().summary()] {
             #expect(report.title == "Analyse en cours" && report.level == .normal && report.sections.isEmpty && report.restart == nil)

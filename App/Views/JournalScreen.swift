@@ -3,7 +3,7 @@ import ServiceManagement
 import SwiftUI
 
 extension JournalPeriod {
-    var title: String { switch self { case .hour: "Cette heure"; case .today: "Aujourd’hui"; case .week: "7 jours" } }
+    var title: String { switch self { case .hour: String(localized: "Cette heure"); case .today: String(localized: "Aujourd’hui"); case .week: String(localized: "7 jours") } }
 }
 
 /// Ce qui a vraiment consommé sur la période. L'ordre ne change pas pendant la lecture : il est recalculé à l'ouverture et à chaque choix.
@@ -13,7 +13,7 @@ struct JournalScreen: View {
 
     var body: some View {
         @Bindable var model = model
-        DetailHeader(title: "Journal", subtitle: subtitle) { model.show(.menu) }
+        DetailHeader(title: String(localized: "Journal"), subtitle: subtitle) { model.show(.menu) }
         VStack(spacing: 6) {
             Picker("Période", selection: $model.journalPeriod) { ForEach(JournalPeriod.allCases, id: \.self) { Text($0.title).tag($0) } }
             Picker("Ressource", selection: $model.journalByMemory) { Text("Processeur").tag(false); Text("Mémoire").tag(true) }
@@ -26,7 +26,7 @@ struct JournalScreen: View {
                     if journal.sections.isEmpty {
                         Text("Aucune consommation notable pour l’instant").font(.system(size: 13)).foregroundStyle(.soft).frame(maxWidth: .infinity, minHeight: 60).card()
                     }
-                    ForEach(journal.sections) { JournalCard(section: $0, unit: model.journalByMemory ? "Mémoire moyenne" : "Temps de calcul", model: model) }
+                    ForEach(journal.sections) { JournalCard(section: $0, unit: model.journalByMemory ? String(localized: "Mémoire moyenne") : String(localized: "Temps de calcul"), model: model) }
                 } else { ProgressView().controlSize(.small).frame(maxWidth: .infinity, minHeight: 60) }
             }
         }
@@ -40,10 +40,11 @@ struct JournalScreen: View {
     }
 
     private var subtitle: String {
-        guard let journal = model.journal else { return "Lecture en cours" }
-        if journal.measured < 60 { return "La mesure vient de commencer" }
+        guard let journal = model.journal else { return String(localized: "Lecture en cours") }
+        if journal.measured < 60 { return String(localized: "La mesure vient de commencer") }
         // En peu de temps, presque tout semble inutilisé.
-        return Format.time(journal.measured) + (journal.measured < 3600 ? " de mesure, résultats partiels" : " de mesure, veille exclue")
+        let measured = Format.time(journal.measured)
+        return journal.measured < 3600 ? String(localized: "\(measured) de mesure, résultats partiels") : String(localized: "\(measured) de mesure, veille exclue")
     }
 }
 

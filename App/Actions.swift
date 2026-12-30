@@ -29,13 +29,13 @@ struct LiveActions: ActionPerforming {
         case .quitApp(let app): return await quit(app, force: false)
         case .forceQuit(let app): return await quit(app, force: true)
         case .stopProcesses(let name, let keys): return await stop(keys, name: name)
-        case .stopSessions(let keys): return await stop(keys, name: keys.count > 1 ? "Une session" : "La session")
+        case .stopSessions(let keys): return await stop(keys, name: keys.count > 1 ? String(localized: "Une session") : String(localized: "La session"))
         case .stopContainers(let project, let ids):
             let stopped = await Task.detached { ids.filter { DockerClient.stop($0) }.count }.value
-            return stopped == ids.count ? .done : .failed("Docker n’a pas arrêté tous les conteneurs de \(project).")
+            return stopped == ids.count ? .done : .failed(String(localized: "Docker n’a pas arrêté tous les conteneurs de \(project)."))
         case .shutDownSimulators(let ids):
             let done = await Task.detached { ids.filter { Shell.run("/usr/bin/xcrun", ["simctl", "shutdown", $0], timeout: 60) != nil }.count }.value
-            return done == ids.count ? .done : .failed("Un simulateur ne s’est pas éteint.")
+            return done == ids.count ? .done : .failed(String(localized: "Un simulateur ne s’est pas éteint."))
         case .reveal(let path):
             NSWorkspace.shared.selectFile(nil, inFileViewerRootedAtPath: path)
             return .done
@@ -49,8 +49,8 @@ struct LiveActions: ActionPerforming {
 
     private func quit(_ reference: AppReference, force: Bool) async -> ActionOutcome {
         guard isSame(reference.key) else { return .done }
-        guard let app = NSRunningApplication(processIdentifier: reference.key.pid), app.bundleIdentifier == reference.bundleID || app.bundleURL?.path == reference.bundleID else { return .failed("\(reference.name) ne peut pas être quittée d’ici.") }
-        guard force ? app.forceTerminate() : app.terminate() else { return .failed("\(reference.name) n’a pas accepté la demande.") }
+        guard let app = NSRunningApplication(processIdentifier: reference.key.pid), app.bundleIdentifier == reference.bundleID || app.bundleURL?.path == reference.bundleID else { return .failed(String(localized: "\(reference.name) ne peut pas être quittée d’ici.")) }
+        guard force ? app.forceTerminate() : app.terminate() else { return .failed(String(localized: "\(reference.name) n’a pas accepté la demande.")) }
         for _ in 0..<40 {
             if app.isTerminated { return .done }
             try? await Task.sleep(for: .milliseconds(250))
@@ -68,13 +68,13 @@ struct LiveActions: ActionPerforming {
             if !keys.contains(where: isSame) { return .done }
             try? await Task.sleep(for: .milliseconds(250))
         }
-        return .failed("\(name) ne s’est pas arrêté.")
+        return .failed(String(localized: "\(name) ne s’est pas arrêté."))
     }
 
     private func restart() -> ActionOutcome {
         let target = NSAppleEventDescriptor(bundleIdentifier: "com.apple.loginwindow")
         let event = NSAppleEventDescriptor(eventClass: AEEventClass(kCoreEventClass), eventID: AEEventID(kAERestart), targetDescriptor: target, returnID: AEReturnID(kAutoGenerateReturnID), transactionID: AETransactionID(kAnyTransactionID))
-        do { try event.sendEvent(options: .noReply, timeout: 10); return .done } catch { return .failed("macOS a refusé la demande. Le redémarrage reste possible depuis le menu Pomme.") }
+        do { try event.sendEvent(options: .noReply, timeout: 10); return .done } catch { return .failed(String(localized: "macOS a refusé la demande. Le redémarrage reste possible depuis le menu Pomme.")) }
     }
 
     private typealias ConnectionFunction = @convention(c) () -> Int32

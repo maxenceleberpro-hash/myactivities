@@ -111,7 +111,7 @@ struct PanelButton: View {
 
 /// Commande en texte, au bas du panneau.
 struct FooterLink: View {
-    let title: String
+    let title: LocalizedStringKey
     let action: () -> Void
     var body: some View {
         Button(action: action) { Text(title).padding(.horizontal, 9).frame(minHeight: 26).contentShape(.rect) }
@@ -121,7 +121,7 @@ struct FooterLink: View {
 
 struct RoundButton: View {
     let symbol: String
-    let label: String
+    let label: LocalizedStringKey
     let action: () -> Void
     var body: some View {
         Button(action: action) { Image(systemName: symbol).font(.system(size: 13, weight: .medium)).frame(width: 18, height: 18) }

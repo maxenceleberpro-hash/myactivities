@@ -156,7 +156,7 @@ struct RowView: View {
     var body: some View {
         HStack(spacing: 9) {
             IconView(icon: row.icon)
-            TwoLines(title: row.title, subtitle: model.awaitingAnswer.contains(row.id) ? "N’a pas encore quitté" : row.subtitle).frame(maxWidth: .infinity, alignment: .leading)
+            TwoLines(title: row.title, subtitle: model.awaitingAnswer.contains(row.id) ? String(localized: "N’a pas encore quitté") : row.subtitle).frame(maxWidth: .infinity, alignment: .leading)
             Text(row.value).monospacedDigit().font(.system(size: 13)).foregroundStyle(.soft).fixedSize()
             if let disclosure { Image(systemName: "chevron.right").font(.system(size: 9, weight: .semibold)).foregroundStyle(.soft).rotationEffect(.degrees(disclosure ? 90 : 0)).accessibilityHidden(true) }
             if let title = row.buttonTitle {
@@ -187,8 +187,8 @@ struct RestartCard: View {
     var body: some View {
         HStack(spacing: 9) {
             IconView(icon: .symbol("arrow.clockwise", notice.urgent ? .orange : .gray))
-            TwoLines(title: "Redémarrage conseillé", subtitle: notice.detail).frame(maxWidth: .infinity, alignment: .leading)
-            PanelButton(title: "Détails…", prominent: notice.urgent, action: action).fixedSize()
+            TwoLines(title: String(localized: "Redémarrage conseillé"), subtitle: notice.detail).frame(maxWidth: .infinity, alignment: .leading)
+            PanelButton(title: String(localized: "Détails…"), prominent: notice.urgent, action: action).fixedSize()
         }
         .padding(EdgeInsets(top: 8, leading: 11, bottom: 8, trailing: 11))
         .card(highlighted: notice.urgent)
@@ -201,11 +201,11 @@ struct UpdateCard: View {
     var body: some View {
         HStack(spacing: 9) {
             IconView(icon: .symbol("arrow.down", .gray))
-            TwoLines(title: "Mise à jour disponible", subtitle: detail).frame(maxWidth: .infinity, alignment: .leading)
-            PanelButton(title: "Installer", busy: updater.state == .installing) { updater.install() }.fixedSize()
+            TwoLines(title: String(localized: "Mise à jour disponible"), subtitle: detail).frame(maxWidth: .infinity, alignment: .leading)
+            PanelButton(title: String(localized: "Installer"), busy: updater.state == .installing) { updater.install() }.fixedSize()
         }
         .padding(EdgeInsets(top: 8, leading: 11, bottom: 8, trailing: 11))
         .card(highlighted: false)
     }
-    private var detail: String { if case .failed(let reason) = updater.state { reason } else { "Myactivities \(update.version)" } }
+    private var detail: String { if case .failed(let reason) = updater.state { reason } else { String(localized: "Myactivities \(update.version)") } }
 }

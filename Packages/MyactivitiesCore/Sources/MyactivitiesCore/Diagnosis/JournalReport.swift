@@ -68,7 +68,7 @@ extension Diagnosis {
             if let current {
                 let button = button(current)
                 row.button = button?.title; row.action = button?.action; row.confirmation = button?.confirmation
-            } else { row.subtitle += " · arrêté" }
+            } else { row.subtitle += tr(" · arrêté") }
             return JournalRow(row: row, parts: parts(entry))
         }
         func rows(_ limit: Int, _ matches: (JournalEntry) -> Bool) -> [JournalRow] {
@@ -78,10 +78,10 @@ extension Diagnosis {
         let used = rows(8) { !$0.isBackground && $0.kind != .system }
         var system = rows(8) { $0.kind == .system }
         let rest = digest.busy - shown
-        if !byMemory, rest >= 1 { system.append(JournalRow(row: Row(id: "others", icon: .symbol("ellipsis", .gray), title: "Non attribué", subtitle: "Noyau, petits processus et tâches brèves", value: text(rest)))) }
+        if !byMemory, rest >= 1 { system.append(JournalRow(row: Row(id: "others", icon: .symbol("ellipsis", .gray), title: tr("Non attribué"), subtitle: tr("Noyau, petits processus et tâches brèves"), value: text(rest)))) }
         return JournalReport(measured: digest.measured, sections: [
-            JournalSection(id: "background", title: "En arrière-plan", rows: background),
-            JournalSection(id: "used", title: "Utilisés", rows: used),
+            JournalSection(id: "background", title: tr("En arrière-plan"), rows: background),
+            JournalSection(id: "used", title: tr("Utilisés"), rows: used),
             JournalSection(id: "system", title: "macOS", rows: system),
         ].filter { !$0.rows.isEmpty })
     }
@@ -95,6 +95,16 @@ extension Diagnosis {
     }
 
     static func task(_ entry: JournalEntry) -> SystemTask { entry.detail == "" ? .simulators : SystemTask(process: entry.detail ?? entry.name) }
+
+    /// Nom affiché d'une entrée, traduit. Le journal garde le nom réel.
+    static func displayName(_ entry: JournalEntry) -> String {
+        switch entry.kind {
+        case .detached: tr("\(entry.name) (invisible)")
+        case .build: tr("Compilation")
+        case .system: task(entry).title
+        default: entry.name
+        }
+    }
 
     static func icon(_ entry: JournalEntry) -> Icon {
         switch entry.kind {
@@ -112,10 +122,10 @@ extension Diagnosis {
 
     static func title(_ entry: JournalEntry) -> String {
         switch entry.kind {
-        case .server: "Serveur " + entry.name
-        case .simulator: "Simulateur " + entry.name
+        case .server: tr("Serveur \(entry.name)")
+        case .simulator: tr("Simulateur \(entry.name)")
         case .session: entry.name == "Claude Code" ? entry.name : "Claude Code · " + entry.name
-        default: entry.name
+        default: displayName(entry)
         }
     }
 
@@ -123,23 +133,23 @@ extension Diagnosis {
     static func finding(_ entry: JournalEntry) -> String {
         switch entry.kind {
         case .app:
-            if entry.front > 0 { return "Au premier plan " + Format.time(entry.front) }
-            if entry.sound > 0 { return "Son ou micro utilisé " + Format.time(entry.sound) }
-            if entry.work > 0 { return "Sert à d’autres éléments" }
-            if entry.open == 0 { return "App fermée, services actifs" }
-            if entry.awake > 0 { return "Jamais au premier plan · empêche la veille" }
-            return entry.regular ? "Jamais au premier plan" : "Utilitaire, jamais au premier plan"
-        case .detached: return (entry.instances > 1 ? "\(entry.instances) instances" : "Sans fenêtre") + " · sans programme d’origine"
-        case .process: return entry.detail.map { "Sans app · dossier " + $0 } ?? "Processus sans app"
-        case .service: return "Service installé par une app"
-        case .server: return entry.work > 0 ? "Connexions actives " + Format.time(entry.work) : "Aucune connexion · " + (entry.detail ?? "")
+            if entry.front > 0 { return tr("Au premier plan \(Format.time(entry.front))") }
+            if entry.sound > 0 { return tr("Son ou micro utilisé \(Format.time(entry.sound))") }
+            if entry.work > 0 { return tr("Sert à d’autres éléments") }
+            if entry.open == 0 { return tr("App fermée, services actifs") }
+            if entry.awake > 0 { return tr("Jamais au premier plan · empêche la veille") }
+            return entry.regular ? tr("Jamais au premier plan") : tr("Utilitaire, jamais au premier plan")
+        case .detached: return (entry.instances > 1 ? tr("\(String(entry.instances)) instances") : tr("Sans fenêtre")) + tr(" · sans programme d’origine")
+        case .process: return entry.detail.map { tr("Sans app · dossier \($0)") } ?? tr("Processus sans app")
+        case .service: return tr("Service installé par une app")
+        case .server: return entry.work > 0 ? tr("Connexions actives \(Format.time(entry.work))") : tr("Aucune connexion · \(entry.detail ?? "")")
         case .session:
-            let state = entry.work > 0 ? "Au travail " + Format.time(entry.work) : "En attente"
+            let state = entry.work > 0 ? tr("Au travail \(Format.time(entry.work))") : tr("En attente")
             // Une session peut lancer un gros programme : on le nomme.
             guard let main = entry.parts.max(by: { $0.value.cpu < $1.value.cpu }), main.key != "claude", main.value.cpu > entry.cpu / 3 else { return state }
-            return state + " · surtout " + main.key
-        case .simulator: return entry.work > 0 ? "Actif " + Format.time(entry.work) : "Sans activité"
-        case .build: return "Xcode et outils de développement"
+            return state + tr(" · surtout \(main.key)")
+        case .simulator: return entry.work > 0 ? tr("Actif \(Format.time(entry.work))") : tr("Sans activité")
+        case .build: return tr("Xcode et outils de développement")
         case .system: return task(entry).explanation
         }
     }

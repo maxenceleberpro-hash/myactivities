@@ -185,8 +185,8 @@ import UniformTypeIdentifiers
     /// Demande où enregistrer la période affichée, puis montre le fichier dans le Finder.
     func exportJournal() {
         let period = journalPeriod, day = Date().formatted(.iso8601.year().month().day()), save = NSSavePanel()
-        save.title = "Exporter le journal"
-        save.nameFieldStringValue = "Myactivities - \(period.title) - \(day).csv"
+        save.title = String(localized: "Exporter le journal")
+        save.nameFieldStringValue = String(localized: "Myactivities - \(period.title) - \(day).csv")
         save.allowedContentTypes = [.commaSeparatedText]
         NSApp.activate()
         save.begin { [weak self] response in
@@ -196,7 +196,7 @@ import UniformTypeIdentifiers
                 do {
                     try await self.writeJournal(period, to: url)
                     NSWorkspace.shared.activateFileViewerSelecting([url])
-                } catch { self.inform("Le journal n’a pas pu être enregistré à cet emplacement.") }
+                } catch { self.inform(String(localized: "Le journal n’a pas pu être enregistré à cet emplacement.")) }
             }
         }
     }
@@ -275,7 +275,7 @@ import UniformTypeIdentifiers
             switch (outcome, action) {
             case (.failed(let message), _): inform(message)
             case (.unresponsive, .quitApp(let app)):
-                ask(Confirmation(title: "\(app.name) ne répond pas", message: "Forcer la fermeture fait perdre les modifications non enregistrées.", button: "Forcer à quitter", destructive: true)) { self.run(.forceQuit(app), id: id) }
+                ask(Confirmation(title: String(localized: "\(app.name) ne répond pas"), message: String(localized: "Forcer la fermeture fait perdre les modifications non enregistrées."), button: String(localized: "Forcer à quitter"), destructive: true)) { self.run(.forceQuit(app), id: id) }
             default: break
             }
         }
@@ -290,13 +290,13 @@ import UniformTypeIdentifiers
         // Aucun bouton présélectionné : la touche Retour ne doit rien arrêter.
         button.keyEquivalent = ""
         button.hasDestructiveAction = confirmation.destructive
-        alert.addButton(withTitle: "Annuler").keyEquivalent = "\u{1b}"
+        alert.addButton(withTitle: String(localized: "Annuler")).keyEquivalent = "\u{1b}"
         present(alert) { if $0 == .alertFirstButtonReturn { action() } }
     }
 
     private func inform(_ message: String) {
         let alert = NSAlert()
-        alert.messageText = "L’action n’a pas abouti"
+        alert.messageText = String(localized: "L’action n’a pas abouti")
         alert.informativeText = message
         present(alert) { _ in }
     }
@@ -328,5 +328,5 @@ import UniformTypeIdentifiers
 }
 
 enum PreviewText {
-    static let restart = Confirmation(title: "Redémarrer le Mac ?", message: "10 archives Xcode et tous les fichiers temporaires seront supprimés. Les apps ouvertes seront fermées.", button: "Redémarrer", destructive: true)
+    static let restart = Confirmation(title: String(localized: "Redémarrer le Mac ?"), message: String(localized: "10 archives Xcode et tous les fichiers temporaires seront supprimés. Les apps ouvertes seront fermées."), button: String(localized: "Redémarrer"), destructive: true)
 }

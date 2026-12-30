@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import MyactivitiesCore
 
-@Suite struct MeasureTests {
+@Suite(.french) struct MeasureTests {
     @Test func psDurations() {
         #expect(ProcessReader.seconds("0:01.50") == 1.5)
         #expect(ProcessReader.seconds("123:45.00") == 7425)

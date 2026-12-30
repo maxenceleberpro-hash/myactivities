@@ -191,7 +191,7 @@ enum DebugOptions {
                     try? await Task.sleep(for: .milliseconds(900))
                     click(NSPoint(x: 120, y: 25), in: panel)
                     try? await Task.sleep(for: .seconds(1.5))
-                    let window = NSApp.windows.first { $0.isVisible && $0.title == "Stockage" }
+                    let window = NSApp.windows.first { $0.isVisible && $0.title == String(localized: "Stockage") }
                     log("stockage \(window != nil && !panel.isShown ? "CORRECT" : "CLIC MANQUÉ")")
                     if let window {
                         storage.show(PreviewData.disk)
@@ -328,8 +328,10 @@ private final class Backdrop: NSWindow {
     }
 }
 
-/// Des états fictifs, pour les captures.
+/// Des états fictifs, pour les captures. Les textes passent par le catalogue, comme ceux de l'app : une capture en anglais est entièrement anglaise.
 enum PreviewData {
+    private static func L(_ value: String.LocalizationValue) -> String { String(localized: value) }
+
     /// Disque imaginaire, pour les captures de la fenêtre Stockage.
     static var disk: DiskScan {
         let go: UInt64 = 1_000_000_000
@@ -339,79 +341,84 @@ enum PreviewData {
             return DiskNode(name: name, bytes: children.reduce(rest) { $0 + $1.bytes }, isFolder: true, children: children.sorted { $0.bytes > $1.bytes }, small: rest, smallCount: files / 2, files: files)
         }
         let library = folder("Library", 412_000, [folder("Developer", 180_000, [file("CoreSimulator", 14), file("Xcode", 9)]), folder("Application Support", 96_000, [file("Claude", 16), file("Mail", 2)]), file("Caches", 5), file("Containers", 3)])
-        let downloads = folder("Downloads", 240_000, [folder("projets", 190_000, [file("Orbit", 6), file("Studio", 4)]), file("montage-final.mov", 7.2), file("Xcode_27.xip", 3.1)])
-        let root = folder("moi", 760_000, [library, downloads, folder("Pictures", 21_000, [file("Photothèque.photoslibrary", 12)]), folder("Movies", 90, [file("vacances.mp4", 8)]), folder("Documents", 5200, [file("archives.zip", 2)])], small: 1.2)
+        let downloads = folder("Downloads", 240_000, [folder("Atlas", 190_000, [file("Orbit", 6), file("Studio", 4)]), file("montage-final.mov", 7.2), file("Xcode_27.xip", 3.1)])
+        let root = folder("moi", 760_000, [library, downloads, folder("Pictures", 21_000, [file("Photos.photoslibrary", 12)]), folder("Movies", 90, [file("holidays.mp4", 8)]), folder("Documents", 5200, [file("archives.zip", 2)])], small: 1.2)
         let day = Date(timeIntervalSince1970: 1_798_500_000)
-        let large = [("Downloads/montage-final.mov", 7.2), ("Movies/vacances.mp4", 8), ("Downloads/Xcode_27.xip", 3.1), ("Documents/archives.zip", 2), ("Library/Application Support/Claude/vm_bundles/rootfs.img", 9.6), ("Music/concert.wav", 0.6)].map { LargeFile(path: DiskScanner.home + "/" + $0.0, bytes: UInt64($0.1 * Double(go)), modified: day) }
+        let large = [("Downloads/montage-final.mov", 7.2), ("Movies/holidays.mp4", 8), ("Downloads/Xcode_27.xip", 3.1), ("Documents/archives.zip", 2), ("Library/Application Support/Claude/vm_bundles/rootfs.img", 9.6), ("Music/concert.wav", 0.6)].map { LargeFile(path: DiskScanner.home + "/" + $0.0, bytes: UInt64($0.1 * Double(go)), modified: day) }
         return DiskScan(path: DiskScanner.home, root: root, large: large.sorted { $0.bytes > $1.bytes }, unread: [DiskScanner.home + "/Library/Containers", DiskScanner.home + "/Library/Group Containers"], unreadCount: 2, date: day)
     }
 
     static func journal(byMemory: Bool) -> JournalReport {
-        func line(_ id: String, _ icon: Icon, _ title: String, _ subtitle: String, _ cpu: String, _ memory: String, button: String? = nil, parts: [JournalRow.Part] = []) -> JournalRow {
-            let ask = Confirmation(title: "Arrêter « \(title) » ?", message: "Un travail encore en cours sera interrompu.", button: button ?? "")
-            return JournalRow(row: Row(id: id, icon: icon, title: title, subtitle: subtitle, value: byMemory ? memory : cpu, button: button, action: button == nil ? nil : .stopProcesses(name: title, []), confirmation: button == nil ? nil : ask), parts: parts)
+        func line(_ id: String, _ icon: Icon, _ title: String.LocalizationValue, _ subtitle: String.LocalizationValue, _ cpu: String.LocalizationValue, _ memory: String.LocalizationValue, button: String.LocalizationValue? = nil, parts: [JournalRow.Part] = []) -> JournalRow {
+            let name = String(localized: title), label = button.map { String(localized: $0) }
+            let ask = Confirmation(title: String(localized: "Arrêter « \(name) » ?"), message: L("Un travail encore en cours sera interrompu."), button: label ?? "")
+            return JournalRow(row: Row(id: id, icon: icon, title: name, subtitle: String(localized: subtitle), value: String(localized: byMemory ? memory : cpu), button: label, action: label == nil ? nil : .stopProcesses(name: name, []), confirmation: label == nil ? nil : ask), parts: parts)
         }
         return JournalReport(measured: 22_300, sections: [
-            JournalSection(id: "background", title: "En arrière-plan", rows: [
-                line("cloud", .symbol("cloud.fill", .blue), "Nuage", "Utilitaire, jamais au premier plan", "8 min", "92 Mo", button: "Quitter", parts: [.init(name: "NuageSync", value: "5 min"), .init(name: "NuageMenu", value: "3 min")]),
+            JournalSection(id: "background", title: L("En arrière-plan"), rows: [
+                line("cloud", .symbol("cloud.fill", .blue), "Cumulus", "Utilitaire, jamais au premier plan", "8 min", "92 Mo", button: "Quitter", parts: [.init(name: "CumulusSync", value: "5 min"), .init(name: "CumulusMenu", value: "3 min")]),
                 line("chrome", .app("/Applications/Google Chrome.app"), "Google Chrome (invisible)", "4 instances · sans programme d’origine", "42 s", "206 Mo", button: "Arrêter"),
             ]),
-            JournalSection(id: "used", title: "Utilisés", rows: [
+            JournalSection(id: "used", title: L("Utilisés"), rows: [
                 line("claude", .app("/Applications/Claude.app"), "Claude", "Au premier plan 3 h 05", "58 min", "1,9 Go"),
                 line("session", .symbol("terminal.fill", .orange), "Claude Code · Studio", "Au travail 1 h 10 · surtout Blender", "2 h 12", "840 Mo"),
             ]),
-            JournalSection(id: "system", title: "macOS", rows: [line("window", .symbol("display", .gray), "Affichage", "macOS · fenêtres et écrans", "54 min", "61 Mo"), line("others", .symbol("ellipsis", .gray), "Non attribué", "Noyau, petits processus et tâches brèves", "1 h 20", "")]),
+            JournalSection(id: "system", title: L("macOS"), rows: [line("window", .symbol("display", .gray), "Affichage", "macOS · fenêtres et écrans", "54 min", "61 Mo"), line("others", .symbol("ellipsis", .gray), "Non attribué", "Noyau, petits processus et tâches brèves", "1 h 20", "")]),
         ])
     }
 
     static func report(_ state: String) -> Report? {
         let claude = Icon.app("/Applications/Claude.app"), docker = Icon.app("/Applications/Docker.app"), key = ProcessKey(pid: 0, start: 0)
-        let ask = Confirmation(title: "Éteindre « Nimbus Tests » ?", message: "Une session Claude Code est ouverte sur Nimbus et peut utiliser ce simulateur.", button: "Éteindre")
-        let running = ReportSection(kind: .running, title: "En cours", unit: "Mémoire", rows: [
-            Row(id: "simulator:A", icon: .symbol("iphone.gen3", .blue), title: "1 simulateur iOS", subtitle: "Nimbus Tests", value: "2,0 Go", button: "Éteindre", action: .shutDownSimulators(["A"]), confirmation: ask, ignorable: true),
-            Row(id: "server", icon: .symbol("terminal.fill", .dark), title: "Serveur Atlas", subtitle: "node, port 3000", value: "130 Mo", button: "Arrêter", action: .stopProcesses(name: "Serveur Atlas", []), confirmation: ask, ignorable: true),
-            Row(id: "spotlight", icon: .symbol("magnifyingglass", .indigo), title: "Spotlight", subtitle: "Indexation probable"),
+        let ask = Confirmation(title: L("Éteindre « Nimbus Tests » ?"), message: L("Une session Claude Code est ouverte sur Nimbus et peut utiliser ce simulateur."), button: L("Éteindre"))
+        let running = ReportSection(kind: .running, title: L("En cours"), unit: L("Mémoire"), rows: [
+            Row(id: "simulator:A", icon: .symbol("iphone.gen3", .blue), title: L("1 simulateur iOS"), subtitle: "Nimbus Tests", value: Format.memory(2 << 30), button: L("Éteindre"), action: .shutDownSimulators(["A"]), confirmation: ask, ignorable: true),
+            Row(id: "server", icon: .symbol("terminal.fill", .dark), title: L("Serveur Atlas"), subtitle: "node, port 3000", value: Format.memory(130 << 20), button: L("Arrêter"), action: .stopProcesses(name: L("Serveur Atlas"), []), confirmation: ask, ignorable: true),
+            Row(id: "spotlight", icon: .symbol("magnifyingglass", .indigo), title: "Spotlight", subtitle: L("Indexation probable")),
         ])
         func idle(_ blue: Bool) -> ReportSection {
-            ReportSection(kind: .idle, title: "Sans activité", unit: "Mémoire", rows: [
-                Row(id: "shop", icon: docker, title: "shop-demo", subtitle: "Sans connexion depuis 2 h", value: "0,9 Go", button: "Arrêter", action: .stopContainers(project: "shop-demo", ids: []), recommended: blue, ignorable: true),
-                Row(id: "chrome", icon: .app("/Applications/Google Chrome.app"), title: "Google Chrome", subtitle: "Inactif depuis 3 h", value: "1,0 Go", button: "Quitter", action: .quitApp(AppReference(key: key, bundleID: "", name: "Google Chrome")), recommended: blue, ignorable: true),
+            ReportSection(kind: .idle, title: L("Sans activité"), unit: L("Mémoire"), rows: [
+                Row(id: "shop", icon: docker, title: "shop-demo", subtitle: L("Sans connexion depuis 2 h"), value: Format.memory(UInt64(0.9 * 1_073_741_824)), button: L("Arrêter"), action: .stopContainers(project: "shop-demo", ids: []), recommended: blue, ignorable: true),
+                Row(id: "chrome", icon: .app("/Applications/Google Chrome.app"), title: "Google Chrome", subtitle: L("Inactif depuis 3 h"), value: Format.memory(1 << 30), button: L("Quitter"), action: .quitApp(AppReference(key: key, bundleID: "", name: "Google Chrome")), recommended: blue, ignorable: true),
             ])
         }
-        func gauges(_ cpu: Double, _ cpuLevel: Level, _ memory: Level, _ free: String, _ storage: Level) -> [MyactivitiesCore.Gauge] {
-            [MyactivitiesCore.Gauge(resource: .cpu, value: Format.percent(cpu), state: ["Normal", "Soutenu", "Très élevé"][cpuLevel.rawValue - 1], level: cpuLevel, fill: .continuous(cpu)),
-             MyactivitiesCore.Gauge(resource: .memory, value: ["Normale", "Élevée", "Critique"][memory.rawValue - 1], state: ["Faible pression", "Sous pression", "Forte pression"][memory.rawValue - 1], level: memory, fill: .steps(memory.rawValue)),
-             MyactivitiesCore.Gauge(resource: .storage, value: free, state: ["Disponibles", "Espace limité", "Presque plein"][storage.rawValue - 1], level: storage, fill: .continuous(storage == .critical ? 0.96 : 0.9))]
+        func gauges(_ cpu: Double, _ cpuLevel: Level, _ memory: Level, _ free: UInt64, _ storage: Level) -> [MyactivitiesCore.Gauge] {
+            let cpuStates = [L("Normal"), L("Soutenu"), L("Très élevé")], memoryValues = [L("Normale"), L("Élevée"), L("Critique")]
+            let memoryStates = [L("Faible pression"), L("Sous pression"), L("Forte pression")], storageStates = [L("Disponibles"), L("Espace limité"), L("Presque plein")]
+            return [MyactivitiesCore.Gauge(resource: .cpu, value: Format.percent(cpu), state: cpuStates[cpuLevel.rawValue - 1], level: cpuLevel, fill: .continuous(cpu)),
+                    MyactivitiesCore.Gauge(resource: .memory, value: memoryValues[memory.rawValue - 1], state: memoryStates[memory.rawValue - 1], level: memory, fill: .steps(memory.rawValue)),
+                    MyactivitiesCore.Gauge(resource: .storage, value: Format.disk(free), state: storageStates[storage.rawValue - 1], level: storage, fill: .continuous(storage == .critical ? 0.96 : 0.9))]
         }
-        let sessions = [("Atlas", "Inactive depuis 25 min", 280.0, true), ("Atlas", "Inactive depuis 1 h", 270, true), ("Atlas", "Inactive depuis 1 h", 270, true), ("Atlas", "Inactive depuis 40 min", 260, true), ("Atlas", "Active", 320, false), ("Orbit", "Active", 300, false), ("Myactivities", "Active", 290, false), ("Nimbus", "Active", 270, false), ("Lumen", "Active", 240, false)]
-            .enumerated().map { Choice(id: "session:\($0)", title: $1.0, subtitle: $1.1, value: "\(Int($1.2)) Mo", gain: $1.2 * 1_048_576, inactive: $1.3) }
-        let notice = RestartNotice(urgent: false, detail: "macOS 27.3.1 · jusqu’à 31 Go à libérer")
+        let sessionList: [(String, String, Double, Bool)] = [("Atlas", L("Inactive depuis 25 min"), 280, true), ("Atlas", L("Inactive depuis 1 h"), 270, true), ("Atlas", L("Inactive depuis 1 h"), 270, true), ("Atlas", L("Inactive depuis 40 min"), 260, true), ("Atlas", L("Active"), 320, false), ("Orbit", L("Active"), 300, false), ("Myactivities", L("Active"), 290, false), ("Nimbus", L("Active"), 270, false), ("Lumen", L("Active"), 240, false)]
+        let sessions = sessionList.enumerated().map { index, session in
+            Choice(id: "session:\(index)", title: session.0, subtitle: session.1, value: Format.memory(UInt64(session.2) << 20), gain: session.2 * 1_048_576, inactive: session.3)
+        }
+        let notice = RestartNotice(urgent: false, detail: L("macOS 27.3.1 · jusqu’à 31 Go à libérer"))
         switch state {
         case "processeur":
-            return Report(title: "Processeur très sollicité", detail: "Principalement Claude Code et la synchronisation", level: .critical, cause: .cpu, gauges: gauges(0.83, .critical, .normal, "51 Go", .normal), selection: .cpu, restart: notice, sections: [
-                ReportSection(kind: .usage, title: "Utilisation du processeur", rows: [
-                    Row(id: "sessions", icon: claude, title: "Claude Code", subtitle: "9 sessions", value: "13 %", button: "Sessions", action: .chooseSessions, recommended: true),
-                    Row(id: "sync", icon: .symbol("arrow.triangle.2.circlepath", .blue), title: "Synchronisation de fichiers", subtitle: "macOS · iCloud et espaces en ligne", value: "13 %"),
-                    Row(id: "claude", icon: claude, title: "Claude", subtitle: "En cours d’utilisation", value: "7 %"),
-                    Row(id: "others", icon: .symbol("ellipsis", .gray), title: "Autres processus", subtitle: "macOS et tâches brèves", value: "50 %"),
+            return Report(title: L("Processeur très sollicité"), detail: L("Principalement Claude Code et la synchronisation"), level: .critical, cause: .cpu, gauges: gauges(0.83, .critical, .normal, 51_000_000_000, .normal), selection: .cpu, restart: notice, sections: [
+                ReportSection(kind: .usage, title: L("Utilisation du processeur"), rows: [
+                    Row(id: "sessions", icon: claude, title: "Claude Code", subtitle: Format.count(9, "session", "sessions"), value: Format.percent(0.13), button: L("Sessions"), action: .chooseSessions, recommended: true),
+                    Row(id: "sync", icon: .symbol("arrow.triangle.2.circlepath", .blue), title: L("Synchronisation de fichiers"), subtitle: L("macOS · iCloud et espaces en ligne"), value: Format.percent(0.13)),
+                    Row(id: "claude", icon: claude, title: "Claude", subtitle: L("En cours d’utilisation"), value: Format.percent(0.07)),
+                    Row(id: "others", icon: .symbol("ellipsis", .gray), title: L("Autres processus"), subtitle: L("macOS et tâches brèves"), value: Format.percent(0.5)),
                 ]), idle(false), running], sessions: sessions)
         case "memoire":
-            let quit = Confirmation(title: "Quitter Docker ?", message: "4 conteneurs seront arrêtés, dont atlas-db, en cours d’utilisation.", button: "Quitter", icon: docker)
-            return Report(title: "Mémoire sous pression", detail: "1,9 Go occupés par des éléments sans activité", level: .critical, cause: .memory, gauges: gauges(0.41, .normal, .critical, "51 Go", .normal), selection: .memory, restart: notice, sections: [
-                idle(true), ReportSection(kind: .usage, title: "Utilisation de la mémoire", rows: [
-                    Row(id: "docker", icon: docker, title: "Docker", subtitle: "4 conteneurs", value: "3,6 Go", button: "Quitter", action: .quitApp(AppReference(key: key, bundleID: "", name: "Docker")), confirmation: quit),
-                    Row(id: "sessions", icon: claude, title: "Claude Code", subtitle: "9 sessions", value: "2,5 Go", button: "Sessions", action: .chooseSessions),
-                    Row(id: "claude", icon: claude, title: "Claude", subtitle: "En cours d’utilisation", value: "2,5 Go"),
+            let quit = Confirmation(title: L("Quitter Docker ?"), message: L("4 conteneurs seront arrêtés, dont atlas-db, en cours d’utilisation."), button: L("Quitter"), icon: docker)
+            return Report(title: L("Mémoire sous pression"), detail: String(localized: "\(Format.memory(UInt64(1.9 * 1_073_741_824))) occupés par des éléments sans activité"), level: .critical, cause: .memory, gauges: gauges(0.41, .normal, .critical, 51_000_000_000, .normal), selection: .memory, restart: notice, sections: [
+                idle(true), ReportSection(kind: .usage, title: L("Utilisation de la mémoire"), rows: [
+                    Row(id: "docker", icon: docker, title: "Docker", subtitle: Format.count(4, "conteneur", "conteneurs"), value: Format.memory(UInt64(3.6 * 1_073_741_824)), button: L("Quitter"), action: .quitApp(AppReference(key: key, bundleID: "", name: "Docker")), confirmation: quit),
+                    Row(id: "sessions", icon: claude, title: "Claude Code", subtitle: Format.count(9, "session", "sessions"), value: Format.memory(UInt64(2.5 * 1_073_741_824)), button: L("Sessions"), action: .chooseSessions),
+                    Row(id: "claude", icon: claude, title: "Claude", subtitle: L("En cours d’utilisation"), value: Format.memory(UInt64(2.5 * 1_073_741_824))),
                 ]), running], sessions: sessions)
         case "stockage":
-            return Report(title: "Stockage presque plein", detail: "18 Go disponibles sur 494 Go", level: .critical, cause: .storage, gauges: gauges(0.24, .normal, .normal, "18 Go", .critical), selection: .storage, restart: RestartNotice(urgent: true, detail: "Jusqu’à 31 Go à libérer · macOS 27.3.1"), sections: [
-                ReportSection(kind: .usage, title: "Occupation du disque", rows: [
-                    Row(id: "a", icon: .symbol("iphone.gen3", .blue), title: "Simulateurs iOS", subtitle: "20 appareils", value: "60 Go", button: "Afficher", action: .reveal("/")),
-                    Row(id: "b", icon: .symbol("folder.fill", .gray), title: "Fichiers temporaires", subtitle: "Libérés au redémarrage", value: "31 Go", button: "Afficher", action: .reveal("/")),
-                    Row(id: "c", icon: .app("/Applications/Xcode.app"), title: "Données Xcode", subtitle: "DerivedData", value: "0,5 Go", button: "Afficher", action: .reveal("/")),
+            return Report(title: L("Stockage presque plein"), detail: String(localized: "\(Format.disk(18_000_000_000)) disponibles sur \(Format.disk(494_000_000_000))"), level: .critical, cause: .storage, gauges: gauges(0.24, .normal, .normal, 18_000_000_000, .critical), selection: .storage, restart: RestartNotice(urgent: true, detail: L("Jusqu’à 31 Go à libérer · macOS 27.3.1")), sections: [
+                ReportSection(kind: .usage, title: L("Occupation du disque"), rows: [
+                    Row(id: "a", icon: .symbol("iphone.gen3", .blue), title: L("Simulateurs iOS"), subtitle: Format.count(20, "appareil", "appareils"), value: Format.disk(60_000_000_000), button: L("Afficher"), action: .reveal("/")),
+                    Row(id: "b", icon: .symbol("folder.fill", .gray), title: L("Fichiers temporaires"), subtitle: L("Libérés au redémarrage"), value: Format.disk(31_000_000_000), button: L("Afficher"), action: .reveal("/")),
+                    Row(id: "c", icon: .app("/Applications/Xcode.app"), title: L("Données Xcode"), subtitle: "DerivedData", value: Format.disk(500_000_000), button: L("Afficher"), action: .reveal("/")),
                 ]), idle(false), running], sessions: sessions)
         case "normal":
-            return Report(title: "Fonctionnement normal", detail: "Aucune action nécessaire", level: .normal, gauges: gauges(0.18, .normal, .normal, "51 Go", .normal), sections: [running], sessions: sessions)
+            return Report(title: L("Fonctionnement normal"), detail: L("Aucune action nécessaire"), level: .normal, gauges: gauges(0.18, .normal, .normal, 51_000_000_000, .normal), sections: [running], sessions: sessions)
         default: return nil
         }
     }

@@ -24,7 +24,7 @@ struct SettingsView: View {
                 ForEach(settings.ignored) { item in
                     HStack(spacing: 9) {
                         IconView(icon: item.iconPath.map(Icon.app) ?? .symbol("eye.slash", .gray))
-                        VStack(alignment: .leading, spacing: 1) { Text(item.title); Text(item.kind).font(.caption).foregroundStyle(.secondary) }
+                        VStack(alignment: .leading, spacing: 1) { Text(item.title); Text(item.kindLabel).font(.caption).foregroundStyle(.secondary) }
                         Spacer()
                         Button("Rétablir") { settings.ignored.removeAll { $0.id == item.id } }
                     }
@@ -55,9 +55,9 @@ struct SettingsView: View {
 
     private var updateState: String {
         switch model.updater.state {
-        case .installing: "Installation en cours…"
+        case .installing: String(localized: "Installation en cours…")
         case .failed(let reason): reason
-        case .idle: model.updater.available.map { "Version \($0.version) disponible" } ?? "Aucune mise à jour disponible"
+        case .idle: model.updater.available.map { String(localized: "Version \($0.version) disponible") } ?? String(localized: "Aucune mise à jour disponible")
         }
     }
 }

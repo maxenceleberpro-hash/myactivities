@@ -46,7 +46,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         content.safeAreaRegions = []
         let window = NSWindow(contentViewController: content)
         window.styleMask = [.titled, .closable, .fullSizeContentView]
-        window.title = "Bienvenue"
+        window.title = String(localized: "Bienvenue")
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.isMovableByWindowBackground = true
@@ -74,7 +74,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if settingsWindow == nil {
             let window = NSWindow(contentViewController: NSHostingController(rootView: SettingsView(model: model)))
             window.styleMask = [.titled, .closable]
-            window.title = "Réglages"
+            window.title = String(localized: "Réglages")
             window.isReleasedWhenClosed = false
             window.center()
             settingsWindow = window
@@ -92,7 +92,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             content.sizingOptions = .minSize
             let window = NSWindow(contentViewController: content)
             window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
-            window.title = "Stockage"
+            window.title = String(localized: "Stockage")
             window.isReleasedWhenClosed = false
             window.setContentSize(NSSize(width: 1040, height: 660))
             window.center()
@@ -112,10 +112,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     /// L'app n'a pas de barre des menus visible, mais ses raccourcis passent par là.
     private func makeMenu() -> NSMenu {
-        let main = NSMenu(), app = NSMenu(), file = NSMenu(title: "Fichier")
-        app.addItem(withTitle: "Réglages…", action: #selector(openSettings), keyEquivalent: ",").target = self
-        app.addItem(withTitle: "Quitter Myactivities", action: #selector(NSApplication.terminate), keyEquivalent: "q")
-        file.addItem(withTitle: "Fermer", action: #selector(NSWindow.performClose), keyEquivalent: "w")
+        let main = NSMenu(), app = NSMenu(), file = NSMenu(title: String(localized: "Fichier"))
+        app.addItem(withTitle: String(localized: "Réglages…"), action: #selector(openSettings), keyEquivalent: ",").target = self
+        app.addItem(withTitle: String(localized: "Quitter Myactivities"), action: #selector(NSApplication.terminate), keyEquivalent: "q")
+        file.addItem(withTitle: String(localized: "Fermer"), action: #selector(NSWindow.performClose), keyEquivalent: "w")
         for menu in [app, file] {
             let item = NSMenuItem()
             item.submenu = menu

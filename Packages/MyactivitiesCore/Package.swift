@@ -10,7 +10,8 @@ let package = Package(
         .executable(name: "myactivities", targets: ["MyactivitiesCLI"]),
     ],
     targets: [
-        .target(name: "MyactivitiesCore"),
+        // Textes en français et en anglais : le catalogue est dans Resources.
+        .target(name: "MyactivitiesCore", resources: [.process("Resources")]),
         // Commandes et serveur MCP. Séparés du programme pour être testés.
         .target(name: "MyactivitiesTools", dependencies: ["MyactivitiesCore"]),
         .executableTarget(name: "MyactivitiesCLI", dependencies: ["MyactivitiesTools"]),

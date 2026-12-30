@@ -59,12 +59,12 @@ struct WelcomeView: View {
     }
 
     private var message: AttributedString {
-        guard Self.isInstalled else { return AttributedString("Pour conserver Myactivities, glissez-la dans le dossier Applications.") }
-        guard model.isPreview || model.diagnosis.isReady else { return AttributedString("Analyse des apps en cours…") }
-        guard let row = model.mainRow(for: resource) else { return AttributedString(resource == .cpu ? "Aucune app ne sollicite particulièrement le processeur." : "La mesure détaillée s’affichera dans le menu.") }
+        guard Self.isInstalled else { return AttributedString(String(localized: "Pour conserver Myactivities, glissez-la dans le dossier Applications.")) }
+        guard model.isPreview || model.diagnosis.isReady else { return AttributedString(String(localized: "Analyse des apps en cours…")) }
+        guard let row = model.mainRow(for: resource) else { return AttributedString(resource == .cpu ? String(localized: "Aucune app ne sollicite particulièrement le processeur.") : String(localized: "La mesure détaillée s’affichera dans le menu.")) }
         var name = AttributedString(row.title)
         name.font = .system(size: 15, weight: .semibold)
-        return AttributedString("En tête : ") + name + AttributedString(", \(row.value).")
+        return AttributedString(String(localized: "En tête : ")) + name + AttributedString(String(localized: ", \(row.value)."))
     }
 
     private func row(_ gauge: MyactivitiesCore.Gauge) -> some View {
