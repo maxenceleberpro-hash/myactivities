@@ -21,8 +21,8 @@ public enum Localization {
 /// Texte traduisible. La clé est le texte français ; chaque interpolation devient un « %@ » dans la clé,
 /// comme dans le catalogue `Localizable.xcstrings`.
 ///
-/// Le type ne passe pas par `String(localized:)` : pour ce paquet, Foundation ne choisit pas toujours la langue
-/// demandée. Le texte est lu directement dans le dossier `fr.lproj` ou `en.lproj`.
+/// Les traductions sont dans le programme même (`EnglishText`) : aucun dossier de ressources n'est lu, donc la
+/// ligne de commande fonctionne seule, copiée hors de son dossier d'installation.
 public struct L10n: ExpressibleByStringInterpolation {
     let key: String
     let arguments: [String]
@@ -60,7 +60,7 @@ public struct L10n: ExpressibleByStringInterpolation {
     }
 }
 
-/// Texte du catalogue du paquet, dans la langue de `Localization.locale`.
+/// Texte du paquet, dans la langue de `Localization.locale`.
 public func tr(_ text: L10n) -> String {
     let translated = Catalog.value(for: text.key)
     let parts = translated.components(separatedBy: "%@")
@@ -80,10 +80,9 @@ func tr(key: String) -> String {
 }
 
 private enum Catalog {
+    /// La clé est le texte français : sans traduction anglaise, le français reste affiché.
     static func value(for key: String) -> String {
-        let language = Localization.isFrench ? "fr" : "en"
-        guard let path = Bundle.module.path(forResource: language, ofType: "lproj"),
-              let bundle = Bundle(path: path) else { return key }
-        return bundle.localizedString(forKey: key, value: key, table: nil)
+        guard !Localization.isFrench else { return key }
+        return EnglishText.table[key] ?? key
     }
 }
