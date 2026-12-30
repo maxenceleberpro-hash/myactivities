@@ -1,0 +1,7 @@
+build/
+Myactivities.xcodeproj/
+.build/
+DerivedData/
+.DS_Store
+dist/
+Config/Local.xcconfig

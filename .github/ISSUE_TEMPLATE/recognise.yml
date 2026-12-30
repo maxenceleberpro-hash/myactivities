@@ -1,0 +1,21 @@
+name: Recognise a tool
+description: A server, compiler or process that Myactivities names badly or doesn't group
+labels: [recognition]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Which tool?
+    validations: { required: true }
+  - type: textarea
+    id: process
+    attributes:
+      label: Its process names and paths
+      description: "From Activity Monitor, or `ps -axo comm | grep -i name`. Remove anything private."
+      render: text
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: How should it appear?
+      description: Under which name, and is it safe to stop?

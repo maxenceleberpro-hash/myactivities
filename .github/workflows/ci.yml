@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests and command line
+    # Image macOS 27 de GitHub. Son étiquette porte le nom de Xcode.
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift test --package-path Packages/MyactivitiesCore
+      - name: The command line answers
+        run: |
+          swift build --package-path Packages/MyactivitiesCore --product myactivities
+          bin="$(swift build --package-path Packages/MyactivitiesCore --show-bin-path)/myactivities"
+          "$bin" status --demo
+          "$bin" status --json | python3 -c 'import json, sys; assert json.load(sys.stdin)["schemaVersion"] == 1'
+
+  app:
+    name: Menu bar app
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - run: xcodebuild -project Myactivities.xcodeproj -scheme Myactivities -configuration Release build

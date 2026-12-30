@@ -1,0 +1,5 @@
+// Copier ce fichier en Local.xcconfig (ignoré par Git), puis indiquer son équipe Apple.
+// Copy this file to Local.xcconfig (ignored by Git), then set your Apple team.
+DEVELOPMENT_TEAM = XXXXXXXXXX
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = Apple Development

@@ -1,0 +1,8 @@
+// Réglages de signature partagés. Sans rien configurer, l'app est signée localement (« ad hoc »).
+// Shared signing settings. With nothing configured, the app is signed to run locally (ad hoc).
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+
+// Copier Local.example.xcconfig en Local.xcconfig pour signer avec sa propre équipe.
+#include? "Local.xcconfig"

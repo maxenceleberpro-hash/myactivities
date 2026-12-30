@@ -1,0 +1,59 @@
+# Générer le projet : `xcodegen generate` (le .xcodeproj n'est pas versionné).
+name: Myactivities
+options:
+  bundleIdPrefix: com.maxence
+  deploymentTarget:
+    macOS: "27.0"
+  createIntermediateGroups: true
+  developmentLanguage: fr
+
+packages:
+  MyactivitiesCore: { path: Packages/MyactivitiesCore }
+
+settings:
+  base:
+    MARKETING_VERSION: "1.1"
+    CURRENT_PROJECT_VERSION: "4"
+    SWIFT_VERSION: "6.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+
+targets:
+  Myactivities:
+    type: application
+    platform: macOS
+    sources: [App]
+    # Signature : locale par défaut, ou avec sa propre équipe dans Config/Local.xcconfig.
+    configFiles: { Debug: Config/Base.xcconfig, Release: Config/Base.xcconfig }
+    dependencies:
+      - package: MyactivitiesCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.maxence.myactivities
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # Pas de bac à sable : il empêcherait de quitter les autres apps.
+        ENABLE_APP_SANDBOX: NO
+        # Exigée par Apple pour distribuer l'app hors App Store.
+        ENABLE_HARDENED_RUNTIME: YES
+      configs:
+        Release:
+          # Retire de l'app les informations de débogage, qui contiennent des chemins du dossier personnel.
+          DEPLOYMENT_POSTPROCESSING: YES
+          STRIP_INSTALLED_PRODUCT: YES
+    entitlements:
+      path: App/Myactivities.entitlements
+      properties:
+        # Nécessaire pour demander le redémarrage à macOS.
+        com.apple.security.automation.apple-events: true
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Myactivities
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.utilities
+        NSAppleEventsUsageDescription: Myactivities demande à macOS de redémarrer lorsque cette action est confirmée.
+schemes:
+  Myactivities:
+    build: { targets: { Myactivities: all } }
+    run: { config: Debug }
